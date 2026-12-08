@@ -954,51 +954,6 @@ tbody th[scope="row"] {
   background-color: var(--color-background);
 }
 
-/* Header */
-.about-page .site-header {
-  background: transparent;
-  backdrop-filter: none;
-}
-
-.about-page .header-inner {
-  max-width: 1440px;
-  min-height: 70px;
-  align-items: flex-start;
-  padding: 11px 16px 19px 40px;
-  background: var(--color-background);
-}
-
-.about-page nav ul {
-  flex-wrap: nowrap;
-  gap: 0;
-}
-
-.about-page nav li {
-  display: flex;
-  justify-content: center;
-}
-
-/* Column widths reproduce the uneven spacing in the design */
-.about-page nav li:nth-child(1) { width: 88px; }
-.about-page nav li:nth-child(2) { width: 154px; }
-.about-page nav li:nth-child(3) { width: 157px; }
-.about-page nav li:nth-child(4) { width: 225px; }
-.about-page nav li:nth-child(5) { width: 156px; }
-.about-page nav li:nth-child(6) { width: 183px; }
-
-.about-page nav a {
-  padding: 0 12px;
-  font-size: 24px;
-  font-weight: 400;
-  line-height: 40px;
-  letter-spacing: 0;
-}
-
-.about-page nav a.active {
-  background: #ababab;
-  font-weight: 400;
-}
-
 /* Profile section */
 .about-page .about-section {
   max-width: 1440px;
@@ -1095,27 +1050,6 @@ tbody th[scope="row"] {
   margin-top: max(-3.3vw, -47px);
   font-size: clamp(2.2rem, 8.9vw, 8rem);
   letter-spacing: 0;
-}
-
-/* Smaller desktops and tablets: let the nav shrink */
-@media (max-width: 1100px) {
-  .about-page .header-inner {
-    justify-content: center;
-    padding-inline: 1rem;
-  }
-
-  .about-page nav ul {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.35rem 1rem;
-  }
-
-  .about-page nav li:nth-child(n) { width: auto; }
-
-  .about-page nav a {
-    font-size: clamp(0.78rem, 2vw, 1.1rem);
-    line-height: 2;
-  }
 }
 
 /* Tablets and phones: text first, portrait underneath */
