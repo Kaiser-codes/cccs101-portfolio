@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="The Pencil Ang Panulat publication emblem">
+  <defs>
+    <linearGradient id="pencil-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#192a70"/>
+      <stop offset="55%" stop-color="#2743a6"/>
+      <stop offset="100%" stop-color="#17245e"/>
+    </linearGradient>
+    <linearGradient id="pencil-shade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="50%" stop-color="#e9eefb"/>
+      <stop offset="100%" stop-color="#cfd9f5"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="600" fill="url(#pencil-bg)"/>
+
+  <!-- Top three pencils pointing down -->
+  <g stroke="#0e173d" stroke-width="2.5" stroke-linejoin="round">
+    <!-- Left top pencil -->
+    <rect x="195" y="0" width="66" height="82" fill="url(#pencil-shade)"/>
+    <line x1="217" y1="0" x2="217" y2="82" stroke="#9aaad8" stroke-width="2"/>
+    <line x1="239" y1="0" x2="239" y2="82" stroke="#9aaad8" stroke-width="2"/>
+    <polygon points="195,82 261,82 228,162" fill="#f6f8ff"/>
+    <polygon points="219,140 237,140 228,162" fill="#17245e"/>
+
+    <!-- Center top pencil -->
+    <rect x="267" y="0" width="66" height="92" fill="url(#pencil-shade)"/>
+    <line x1="289" y1="0" x2="289" y2="92" stroke="#9aaad8" stroke-width="2"/>
+    <line x1="311" y1="0" x2="311" y2="92" stroke="#9aaad8" stroke-width="2"/>
+    <polygon points="267,92 333,92 300,174" fill="#f6f8ff"/>
+    <polygon points="291,152 309,152 300,174" fill="#17245e"/>
+
+    <!-- Right top pencil -->
+    <rect x="339" y="0" width="66" height="82" fill="url(#pencil-shade)"/>
+    <line x1="361" y1="0" x2="361" y2="82" stroke="#9aaad8" stroke-width="2"/>
+    <line x1="383" y1="0" x2="383" y2="82" stroke="#9aaad8" stroke-width="2"/>
+    <polygon points="339,82 405,82 372,162" fill="#f6f8ff"/>
+    <polygon points="363,140 381,140 372,162" fill="#17245e"/>
+  </g>
+
+  <!-- Center Title -->
+  <text x="300" y="268" text-anchor="middle" fill="#ffffff" font-family="Arial Black, Impact, sans-serif" font-size="70" font-weight="900" letter-spacing="-1">The</text>
+  <text x="300" y="335" text-anchor="middle" fill="#ffffff" font-family="Arial Black, Impact, sans-serif" font-size="84" font-weight="900" letter-spacing="-2">Pencil</text>
+  <text x="300" y="372" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="800" letter-spacing="3">ANG PANULAT</text>
+
+  <!-- Bottom three pencils pointing up -->
+  <g stroke="#0e173d" stroke-width="2.5" stroke-linejoin="round">
+    <!-- Left bottom pencil -->
+    <polygon points="195,518 261,518 228,438" fill="#f6f8ff"/>
+    <polygon points="219,460 237,460 228,438" fill="#17245e"/>
+    <rect x="195" y="518" width="66" height="82" fill="url(#pencil-shade)"/>
+    <line x1="217" y1="518" x2="217" y2="600" stroke="#9aaad8" stroke-width="2"/>
+    <line x1="239" y1="518" x2="239" y2="600" stroke="#9aaad8" stroke-width="2"/>
+
+    <!-- Center bottom pencil -->
+    <polygon points="267,508 333,508 300,426" fill="#f6f8ff"/>
+    <polygon points="291,448 309,448 300,426" fill="#17245e"/>
+    <rect x="267" y="508" width="66" height="92" fill="url(#pencil-shade)"/>
+    <line x1="289" y1="508" x2="289" y2="600" stroke="#9aaad8" stroke-width="2"/>
+    <line x1="311" y1="508" x2="311" y2="600" stroke="#9aaad8" stroke-width="2"/>
+
+    <!-- Right bottom pencil -->
+    <polygon points="339,518 405,518 372,438" fill="#f6f8ff"/>
+    <polygon points="363,460 381,460 372,438" fill="#17245e"/>
+    <rect x="339" y="518" width="66" height="82" fill="url(#pencil-shade)"/>
+    <line x1="361" y1="518" x2="361" y2="600" stroke="#9aaad8" stroke-width="2"/>
+    <line x1="383" y1="518" x2="383" y2="600" stroke="#9aaad8" stroke-width="2"/>
+  </g>
+</svg>
