@@ -832,11 +832,14 @@ tbody th[scope="row"] {
 
   .portrait-stage {
     justify-content: center;
+    overflow: visible;
   }
 
   .portrait-stage img {
     margin-right: 0;
-    width: 280px;
+    width: min(100%, 320px);
+    max-width: 100%;
+    height: auto;
   }
 
   .affiliation-block,
