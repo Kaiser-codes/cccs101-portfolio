@@ -600,6 +600,22 @@ code {
   font-size: 0.9em;
 }
 
+.embed-frame {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background-color: var(--color-background);
+}
+
+.card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-top: var(--space-sm);
+}
+
 /* --------------------------------------------------------------------------
    10. Tables & Scrollable Region (Part C3 & Part E3)
    -------------------------------------------------------------------------- */

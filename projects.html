@@ -3,66 +3,124 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Curated CCCS 101 artifacts: computational thinking, systems and command line, networking and security.">
-  <title>Projects | CCCS 101 E-Portfolio</title>
+  <meta name="description" content="Academic, hackathon, and personal projects by Ramon James A. Bartilet: CCCS 101 Compiled Learning Tasks, Lab Log Booking System, Odysseus-2: Last Signal, and ROTC Finals Reviewer.">
+  <title>Projects | Ramon James A. Bartilet E-Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,400;0,700;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header>
-    <nav aria-label="Main">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
-        <li><a href="domains.html">Domains</a></li>
-        <li><a href="reflections.html">Reflections</a></li>
-        <li><a href="contact.html">Contact</a></li>
-      </ul>
-    </nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="domains.html">Domains</a></li>
+          <li><a href="reflections.html">Reflection</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <main id="main-content">
-    <h1>Projects</h1>
-    <p>Curated artifacts from CCCS 101, each with its context and a lesson learned.</p>
+  <main id="main-content" class="container">
+    <div class="page-intro">
+      <h1 class="page-title">Projects</h1>
+      <p class="page-lead">
+        My academic submissions from CCCS 101 alongside my hackathon team build and personal web projects. Use the section links below or scroll to explore each project.
+      </p>
+      <nav class="section-jump-nav" aria-label="Project sections">
+        <a class="jump-link" href="#academic-projects">Academic Projects</a>
+        <a class="jump-link" href="#beyond-classwork">Hackathon &amp; Personal Builds</a>
+      </nav>
+    </div>
 
-    <!-- Keep these three section ids exactly as written (Part B). -->
-    <section id="computational-thinking" aria-labelledby="ct-heading">
-      <h2 id="ct-heading">Computational Thinking</h2>
-      <!-- Minimum 2 artifacts.
-           Must include: at least one flowchart as an image AND
-           at least one algorithm as text in <pre><code> (use &lt; &gt; &amp; for < > &).
+    <section id="academic-projects" class="page-section" aria-labelledby="academic-heading">
+      <h2 id="academic-heading" class="section-heading">Academic Projects</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>CCCS 101 Compiled Learning Tasks</h3>
+          <p class="artifact-meta">CCCS 101 &middot; Compiled PDF Portfolio &middot; Computing Foundations &amp; Algorithms</p>
+          <figure>
+            <img src="assets/images/compiled-learning-tasks-cover.webp" alt="Cover page of CCCS 101 Introduction to Computing Compiled Learning Activities by Ramon James A. Bartilet, BSCS-1B, dated November 4, 2026." width="850" height="1100">
+            <figcaption>Cover page of my compiled CCCS 101 learning tasks and activities. Open the full PDF document below.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I compiled my CCCS 101 learning tasks covering computing history, discipline mapping, problem decomposition, flowcharts, pseudocode, and trace tables into one structured PDF submission.</p>
+          <p><strong>What I learned:</strong> Documenting variable dictionaries and trace tables alongside flowcharts makes algorithmic logic easier to verify and explain step by step.</p>
+          <div class="card-actions">
+            <a class="btn" href="assets/docs/compiled-learning-tasks.pdf" target="_blank" rel="noopener noreferrer">Open Full PDF</a>
+            <a class="jump-link" href="assets/docs/compiled-learning-tasks.pdf" download>Download PDF</a>
+          </div>
+        </article>
 
-           Card pattern (B1-B5):
-           <article class="card">
-             <h3>Artifact title</h3>
-             <p class="artifact-meta">Source activity &middot; Type of work &middot; Skills shown</p>
-             <figure>
-               <img src="assets/images/artifact-name.webp" alt="Describe the content or logic."
-                    width="960" height="540">
-               <figcaption>Add context the alt text cannot.</figcaption>
-             </figure>
-             <p><strong>What I did:</strong> ...</p>
-             <p><strong>What I learned:</strong> one specific insight.</p>
-           </article>
-      -->
+        <article class="card">
+          <h3>Lab Log Booking System (Python CLI)</h3>
+          <p class="artifact-meta">fp_bartilet_lab_logbook &middot; Python CLI Application &middot; Virtual Environments &amp; Terminal I/O</p>
+          <figure>
+            <img src="assets/images/lab-log-book.webp" alt="VS Code terminal running main.py inside a Python virtual environment, displaying the Lab Log Booking System menu with options: 1. Check in, 2. View today's log, 3. Search, 0. Save and Exit, and 9 Staff Login." width="1000" height="666">
+            <figcaption>Live terminal execution of my Python Lab Log Booking System inside an isolated <code>.venv</code> virtual environment.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I built a command-line laboratory logbook in Python (<code>main.py</code>) that records student check-ins, displays daily logs, searches entries, separates staff login access, and saves data on exit.</p>
+          <p><strong>What I learned:</strong> Running the application inside a dedicated <code>.venv</code> keeps dependencies isolated while clean menu separation protects staff controls from regular check-ins.</p>
+        </article>
+      </div>
     </section>
 
-    <section id="systems-cli" aria-labelledby="systems-heading">
-      <h2 id="systems-heading">Systems and Command Line</h2>
-      <!-- Minimum 2 artifacts: evidence of hardware, data representation,
-           or command-line work. -->
-    </section>
+    <section id="beyond-classwork" class="page-section" aria-labelledby="beyond-heading">
+      <h2 id="beyond-heading" class="section-heading">Hackathon &amp; Personal Builds</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Odysseus-2: Last Signal</h3>
+          <p class="artifact-meta">Hackathon Team Project &middot; Game Designer &amp; Mission Designer &middot; 30-Sol Mars Expedition</p>
+          <figure>
+            <img src="assets/images/odysseus-2-combined.webp" alt="Combined screenshot of Odysseus-2: Last Signal showing the pixel-art Mars title menu on top and the Expedition Roster credits below listing Ramon James Bartilet as Game Designer and Mission Designer." width="1000" height="948">
+            <figcaption>Title screen and Expedition Roster credits from our hackathon game build, where I served as Game Designer and Mission Designer.</figcaption>
+          </figure>
+          <figure>
+            <iframe class="embed-frame" src="https://odysseus2lastsignal.vercel.app/" title="Odysseus-2: Last Signal live web build" loading="lazy"></iframe>
+            <figcaption>Live embedded build of Odysseus-2: Last Signal hosted on Vercel.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> Collaborating with a six-member hackathon team, I designed mission progression, challenge scenarios, and gameplay pacing for a 30-sol Mars survival expedition.</p>
+          <p><strong>What I learned:</strong> Working across programming, narrative, UI/UX, and QA roles taught me how clear design specs keep a multi-person team aligned under hackathon deadlines.</p>
+          <div class="card-actions">
+            <a class="btn" href="https://odysseus2lastsignal.vercel.app/" target="_blank" rel="noopener noreferrer">Open Live Game</a>
+          </div>
+        </article>
 
-    <section id="networking-security" aria-labelledby="networking-heading">
-      <h2 id="networking-heading">Networking and Security</h2>
-      <!-- Minimum 2 artifacts: networking or cybersecurity work. -->
+        <article class="card">
+          <h3>ROTC Finals Reviewer (Flashcards &amp; 3D M16)</h3>
+          <p class="artifact-meta">Personal Web Project &middot; HTML/CSS/JS &amp; Three.js &middot; Interactive Study Tool</p>
+          <figure>
+            <img src="assets/images/rotc-reviewer.webp" alt="Screenshot of the ROTC Finals Reviewer web application showing Review, Identify, Enumerate, and 3D M16 tabs, topic filters, search bar, and map reading study cards." width="1000" height="625">
+            <figcaption>Interactive ROTC reviewer featuring topic-filtered flashcards, answer-hiding self-test modes, and an integrated Three.js 3D M16 model viewer.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> For fun and exam prep, I developed an interactive single-page web reviewer with searchable flashcards, Identify/Enumerate quiz modes, and an integrated Three.js 3D M16 model viewer.</p>
+          <p><strong>What I learned:</strong> Combining interactive flashcards with a rotatable 3D model makes spatial memorization much faster than reading static handouts.</p>
+          <div class="card-actions">
+            <a class="btn" href="assets/projects/rotc-finals-reviewer.html" target="_blank" rel="noopener noreferrer">Open ROTC Finals Reviewer</a>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>Ramon James A. Bartilet &middot; CCCS 101 E-Portfolio &middot; 2026</p>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Ramon James A. Bartilet &middot; BSCS-1B &middot; Camarines Sur Polytechnic Colleges &middot; 2026</p>
+      <ul class="footer-links" aria-label="Footer navigation">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="domains.html">Domains</a></li>
+        <li><a href="reflections.html">Reflection</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
   </footer>
 </body>
 </html>
