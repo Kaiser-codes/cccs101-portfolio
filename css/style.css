@@ -944,3 +944,389 @@ tbody th[scope="row"] {
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   15. ABOUT PAGE ONLY (about.html)
+   Every rule starts with .about-page, so other pages are not affected.
+   Desktop values come from the 1440px Figma frame: 1cqw = 14.4px.
+   ========================================================================== */
+.about-page {
+  background-color: var(--color-background);
+}
+
+/* Header */
+.about-page .site-header {
+  background: transparent;
+  backdrop-filter: none;
+}
+
+.about-page .header-inner {
+  max-width: 1440px;
+  min-height: 70px;
+  align-items: flex-start;
+  padding: 11px 16px 19px 40px;
+  background: var(--color-background);
+}
+
+.about-page nav ul {
+  flex-wrap: nowrap;
+  gap: 0;
+}
+
+.about-page nav li {
+  display: flex;
+  justify-content: center;
+}
+
+/* Column widths reproduce the uneven spacing in the design */
+.about-page nav li:nth-child(1) { width: 88px; }
+.about-page nav li:nth-child(2) { width: 154px; }
+.about-page nav li:nth-child(3) { width: 157px; }
+.about-page nav li:nth-child(4) { width: 225px; }
+.about-page nav li:nth-child(5) { width: 156px; }
+.about-page nav li:nth-child(6) { width: 183px; }
+
+.about-page nav a {
+  padding: 0 12px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 40px;
+  letter-spacing: 0;
+}
+
+.about-page nav a.active {
+  background: #ababab;
+  font-weight: 400;
+}
+
+/* Profile section */
+.about-page .about-section {
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: 0;
+  container-type: inline-size;
+}
+
+.about-page .about-split {
+  position: relative;
+  display: block;
+  max-width: none;
+  min-height: 64.44cqw;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Red circle */
+.about-page .about-split::before {
+  content: "";
+  position: absolute;
+  top: 2.5cqw;
+  left: 53.19cqw;
+  width: 60.83cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--color-primary);
+}
+
+.about-page .about-copy {
+  position: relative;
+  z-index: 1;
+  width: 52.1cqw;
+  max-width: none;
+  padding: 2.95cqw 0 0 4.93cqw;
+}
+
+.about-page .about-copy .page-title {
+  margin: 0 0 1.55cqw;
+  font-size: 6.67cqw;
+  line-height: 1.1;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.about-page .about-copy p {
+  margin: 0 0 1.944cqw;
+  font-family: "Roboto", var(--font-sans);
+  font-size: 1.667cqw;
+  font-weight: 200;
+  line-height: 1.944cqw;
+  letter-spacing: 0.1em;
+}
+
+.about-page .social-row {
+  width: auto;
+  height: 2.22cqw;
+  margin: 1.82cqw 0 0;
+  gap: 2.8cqw;
+}
+
+.about-page .social-row li {
+  flex: 0 0 2.22cqw;
+}
+
+.about-page .social-row .social-icon-link img {
+  max-height: none;
+}
+
+/* Portrait: the PNG has empty space around the person, so the box is large */
+.about-page .portrait-stage {
+  position: absolute;
+  top: -2.29cqw;
+  left: 41.74cqw;
+  width: 70.42cqw;
+  display: block;
+}
+
+.about-page .portrait-stage img {
+  width: 100%;
+  max-width: none;
+}
+
+/* Affiliations heading overlaps the bottom of the portrait */
+.about-page .affiliations-section {
+  position: relative;
+  z-index: 2;
+  padding-top: 0;
+}
+
+.about-page .affiliations-section .rule-heading-italic {
+  max-width: 1440px;
+  margin-inline: auto;
+  margin-top: max(-3.3vw, -47px);
+  font-size: clamp(2.2rem, 8.9vw, 8rem);
+  letter-spacing: 0;
+}
+
+/* Smaller desktops and tablets: let the nav shrink */
+@media (max-width: 1100px) {
+  .about-page .header-inner {
+    justify-content: center;
+    padding-inline: 1rem;
+  }
+
+  .about-page nav ul {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 1rem;
+  }
+
+  .about-page nav li:nth-child(n) { width: auto; }
+
+  .about-page nav a {
+    font-size: clamp(0.78rem, 2vw, 1.1rem);
+    line-height: 2;
+  }
+}
+
+/* Tablets and phones: text first, portrait underneath */
+@media (max-width: 900px) {
+  .about-page .about-split {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .about-page .about-split::before {
+    top: auto;
+    bottom: -18cqw;
+    left: 8cqw;
+    width: 84cqw;
+  }
+
+  .about-page .about-copy {
+    width: 100%;
+    padding: 1.5rem 1.5rem 0;
+  }
+
+  .about-page .about-copy .page-title {
+    margin-bottom: 1rem;
+    font-size: clamp(2.5rem, 11cqw, 5rem);
+  }
+
+  .about-page .about-copy p {
+    margin-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: 0.04em;
+  }
+
+  .about-page .social-row {
+    height: 32px;
+    margin-top: 1.5rem;
+    gap: 2rem;
+  }
+
+  .about-page .social-row li {
+    flex-basis: 32px;
+  }
+
+  /* Negative margins trim the PNG's empty top and bottom */
+  .about-page .portrait-stage {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: min(140cqw, 850px);
+    align-self: center;
+    flex-shrink: 0;
+    margin: max(-12cqw, -73px) 0 max(-7cqw, -42px);
+  }
+}
+
+/* ==========================================================================
+   16. ABOUT PAGE AFFILIATIONS - exact desktop layout
+   Copied from about me 2.png and about me 3.png (1440px frame, 1cqw = 14.4px).
+   Desktop only: at 900px and below the original stacked layout is used.
+   Each .affiliation-block is its own container, so its children use cqw.
+   ========================================================================== */
+@media (min-width: 901px) {
+  /* Heading: rules meet the text, then 68px down to the first block */
+  .about-page .affiliations-section .rule-heading-italic {
+    gap: min(0.5vw, 7px);
+    margin-bottom: min(4.76vw, 68.5px);
+  }
+
+  .about-page .affiliation-block {
+    container-type: inline-size;
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: 0;
+  }
+
+  /* Gap between the two blocks (188px in the design) */
+  .about-page .affiliation-block + .affiliation-block {
+    margin-top: min(13.06vw, 188px);
+    padding-bottom: 5cqw;
+  }
+
+  /* Description text: Roboto Light, 19px on 23px lines, blank line between paragraphs */
+  .about-page .affiliation-desc {
+    flex: none;
+    width: 29.3cqw;
+    margin-left: 5.07cqw;
+  }
+
+  .about-page .affiliation-desc p {
+    margin: 0 0 1.6cqw;
+    font-family: "Roboto", var(--font-sans);
+    font-size: 1.32cqw;
+    font-weight: 300;
+    line-height: 1.6cqw;
+    letter-spacing: 0;
+    color: var(--color-text);
+  }
+
+  .about-page .affiliation-desc p:last-child {
+    margin-bottom: 0;
+  }
+
+  .about-page .affiliation-desc strong {
+    font-weight: 700;
+  }
+
+  /* Emblem + organisation name */
+  .about-page .affiliation-emblem {
+    flex: none;
+    width: 27.3cqw;
+    gap: 0;
+  }
+
+  /* JPCS coin: the PNG has transparent padding, so the 600px image is drawn at
+     707px (49.1cqw), centred in the frame, and pulled up/sideways so the visible
+     coin lands exactly where it is in the mockup (x 502-925, y 265-700). */
+  .about-page .affiliation-block:first-of-type .affiliation-emblem {
+    width: 49.1cqw;
+    margin: -8.75cqw -10cqw 0 -8.82cqw;
+  }
+
+  .about-page .affiliation-block:first-of-type .affiliation-org-name {
+    margin-top: -7.85cqw;
+    transform: translateX(1.63cqw);
+  }
+
+  .about-page .affiliation-emblem img {
+    width: 100%;
+    max-width: none;
+    height: auto;
+  }
+
+  .about-page .affiliation-org-name {
+    flex: none;
+    width: 46cqw;
+    margin-top: 2.3cqw;
+    transform: translateX(2.2cqw);
+    font-size: 2.5cqw;
+    line-height: 4.17cqw;
+    letter-spacing: 0;
+  }
+
+  /* Positions: right aligned, Roboto, 28px on 35px lines */
+  .about-page .affiliation-positions {
+    flex: 1;
+    min-width: 0;
+    margin-right: 2cqw;
+    text-align: right;
+  }
+
+  .about-page .positions-label {
+    margin-bottom: 2.43cqw;
+    font-family: "Roboto", var(--font-sans);
+    font-size: 1.94cqw;
+    font-weight: 300;
+    line-height: 2.43cqw;
+    letter-spacing: 0;
+  }
+
+  .about-page .positions-list {
+    gap: 2.43cqw;
+  }
+
+  .about-page .position-role,
+  .about-page .position-years {
+    margin-left: auto;
+    font-family: "Roboto", var(--font-sans);
+    font-size: 1.94cqw;
+    line-height: 2.43cqw;
+    letter-spacing: 0;
+    color: var(--color-text);
+  }
+
+  .about-page .position-role {
+    font-weight: 700;
+  }
+
+  .about-page .position-years {
+    font-weight: 300;
+  }
+
+  /* ---- Block 2: The NNHS Pencil (about me 3.png) ---- */
+  .about-page .affiliation-block + .affiliation-block .affiliation-desc {
+    width: 28.9cqw;
+    margin-left: 2.7cqw;
+    margin-top: 1.67cqw;
+  }
+
+  .about-page .affiliation-block + .affiliation-block .affiliation-emblem {
+    width: 27.3cqw;
+    margin-left: 4.86cqw;
+  }
+
+  .about-page .affiliation-block + .affiliation-block .affiliation-org-name {
+    width: 52cqw;
+    margin-top: 4.8cqw;
+    transform: none;
+    white-space: nowrap;
+  }
+
+  .about-page .affiliation-block + .affiliation-block .affiliation-positions {
+    margin-top: 4.13cqw;
+    margin-right: 6.94cqw;
+  }
+
+  /* "English Radio / Broadcaster" breaks onto two lines */
+  .about-page .affiliation-block + .affiliation-block .position-role {
+    max-width: 10em;
+  }
+}
