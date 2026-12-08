@@ -179,6 +179,7 @@ nav a.active {
 main {
   width: 100%;
   margin-inline: auto;
+  padding-bottom: var(--space-xl);
 }
 
 .container {
@@ -725,15 +726,20 @@ tbody th[scope="row"] {
 
 .needs-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--space-sm);
 }
 
 .needs-item {
-  padding: var(--space-sm);
+  padding: var(--space-md);
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
+}
+
+.aside-full {
+  margin-top: var(--space-lg);
+  margin-bottom: var(--space-lg);
 }
 
 .needs-item h3 {
@@ -830,6 +836,7 @@ tbody th[scope="row"] {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: var(--space-sm);
   margin: 0;
   padding: 0;
@@ -871,6 +878,10 @@ tbody th[scope="row"] {
     grid-template-columns: 1fr;
   }
 
+  .needs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .affiliation-positions {
     text-align: left;
   }
@@ -910,6 +921,10 @@ tbody th[scope="row"] {
   .about-split,
   .affiliation-block {
     padding-inline: var(--space-sm);
+  }
+
+  .needs-grid {
+    grid-template-columns: 1fr;
   }
 }
 
