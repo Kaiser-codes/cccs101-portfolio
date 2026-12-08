@@ -3,64 +3,85 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Contact form and links for Ramon James A. Bartilet.">
-  <title>Contact | CCCS 101 E-Portfolio</title>
+  <meta name="description" content="Accessible contact form and public profile links for Ramon James A. Bartilet.">
+  <title>Contact | Ramon James A. Bartilet E-Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,400;0,700;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header>
-    <nav aria-label="Main">
-      <ul>
+  <header class="site-header">
+    <div class="header-inner">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="domains.html">Domains</a></li>
+          <li><a href="reflections.html">Reflection</a></li>
+          <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="page-intro">
+      <h1 class="page-title">Contact</h1>
+      <p class="page-lead">
+        Reach out for academic collaborations, JPCS-CSPC inquiries, or peer review feedback.
+      </p>
+    </div>
+
+    <div class="content-with-aside">
+      <section aria-labelledby="form-heading">
+        <h2 id="form-heading" class="section-heading">Send a Message</h2>
+        <form class="contact-form" action="mailto:ramon.bartilet@example.edu" method="post" enctype="text/plain">
+          <div class="form-field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="form-field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="form-field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="6" required></textarea>
+          </div>
+
+          <button class="btn" type="submit">Send Message</button>
+        </form>
+      </section>
+
+      <aside class="aside-panel" aria-labelledby="links-heading">
+        <h2 id="links-heading">Elsewhere</h2>
+        <ul>
+          <li><a href="https://github.com/Kaiser-codes" target="_blank" rel="noopener noreferrer">GitHub (Kaiser-codes)</a></li>
+          <li><a href="https://www.facebook.com/ramonjames.bartilet" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+          <li><a href="https://www.instagram.com/ramonjamesksks/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Ramon James A. Bartilet &middot; BSCS-1B &middot; Camarines Sur Polytechnic Colleges &middot; 2026</p>
+      <ul class="footer-links" aria-label="Footer navigation">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="domains.html">Domains</a></li>
         <li><a href="reflections.html">Reflections</a></li>
-        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+        <li><a href="contact.html">Contact</a></li>
       </ul>
-    </nav>
-  </header>
-
-  <main id="main-content">
-    <h1>Contact</h1>
-    <p>Send me a message or find me online.</p>
-
-    <section aria-labelledby="form-heading">
-      <h2 id="form-heading">Send a Message</h2>
-      <!-- The action is empty in this scaffold; wire it to a form service
-           or a mailto: link later. Every field has a visible label. -->
-      <form action="" method="post">
-        <div>
-          <label for="name">Name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required>
-        </div>
-
-        <div>
-          <label for="email">Email</label>
-          <input id="email" name="email" type="email" autocomplete="email" required>
-        </div>
-
-        <div>
-          <label for="message">Message</label>
-          <textarea id="message" name="message" rows="6" required></textarea>
-        </div>
-
-        <button type="submit">Send message</button>
-      </form>
-    </section>
-
-    <section aria-labelledby="links-heading">
-      <h2 id="links-heading">Elsewhere</h2>
-      <ul>
-        <li><a href="https://github.com/your-username" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-      </ul>
-    </section>
-  </main>
-
-  <footer>
-    <p>Ramon James A. Bartilet &middot; CCCS 101 E-Portfolio &middot; 2026</p>
+    </div>
   </footer>
 </body>
 </html>
