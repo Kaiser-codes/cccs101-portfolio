@@ -2,17 +2,17 @@
 
 **Student:** Ramon James A. Bartilet
 **Section:** BSCS-1B
-**GitHub repository:** https://github.com/your-username/cccs101-portfolio
-**Live site:** https://your-username.github.io/cccs101-portfolio/
+**GitHub repository:** https://github.com/Kaiser-codes/cccs101-portfolio
+**Live site:** https://kaiser-codes.github.io/cccs101-portfolio/
 
 ## Pages
 
-- index.html: Home page with featured learning areas
-- about.html: Profile, program details, and skills
-- projects.html: Curated artifacts with context and lessons learned
-- domains.html: Computing in two fields, one emerging technology, and a local technology need
-- reflections.html: Ethics, digital citizenship, and growth reflections
-- contact.html: Accessible contact form and links
+- `index.html`: Home page matching the Figma landing layout with scrollable showcase sections and section jump links
+- `about.html`: About Me profile, JPCS-CSPC and The NNHS Pencil / Ang Panulat affiliations, program details, and skills
+- `projects.html`: Curated artifacts across computational thinking, systems/CLI, and networking/security
+- `domains.html`: Computing in healthcare and disaster response, LLM analysis table, local flood advisory need, and sources
+- `reflections.html`: Digital citizenship and growth reflections using the What? So What? Now What? model
+- `contact.html`: Accessible contact form and external profile links
 
 ## Structure
 
@@ -35,7 +35,6 @@ cccs101-portfolio/
 ## Notes
 
 - All styling lives in `css/style.css`; no inline styles or `<style>` blocks.
-- Section ids used by the rubric: `computational-thinking`, `systems-cli`,
-  `networking-security`, `applied-fields`, `emerging-tech`, `local-needs`,
-  `digital-citizenship`, `growth`.
+- Primary accent (`#ca0000`) is defined once in `:root` as `--color-primary` and referenced via `var(--color-primary)`.
+- Section ids required by the rubric: `computational-thinking`, `systems-cli`, `networking-security`, `applied-fields`, `emerging-tech`, `local-needs`, `digital-citizenship`, `growth`.
 - File and folder names are lowercase and hyphenated.
