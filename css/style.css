@@ -414,16 +414,13 @@ main {
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  overflow: hidden;
 }
 
 .portrait-stage img {
-  width: clamp(9px, 70vw, 8000px);
-  max-width: none;
+  width: clamp(360px, 44vw, 600px);
+  max-width: 100%;
   height: auto;
   margin-right: 0;
-  transform: scale(2.9);            /* 1.5 = 50% bigger */
-  transform-origin: bottom center;  /* keeps the bottom edge in place */
 }
 
 /* --------------------------------------------------------------------------
