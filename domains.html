@@ -3,74 +3,161 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Computing in applied fields, one emerging technology with its benefits and risks, and a local technology need.">
-  <title>Domains | CCCS 101 E-Portfolio</title>
+  <meta name="description" content="Computing in healthcare and disaster response, analysis of large language models, and a local technology need in Camarines Sur.">
+  <title>Domains | Ramon James A. Bartilet E-Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,400;0,700;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header>
-    <nav aria-label="Main">
-      <ul>
+  <header class="site-header">
+    <div class="header-inner">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="domains.html" class="active" aria-current="page">Domains</a></li>
+          <li><a href="reflections.html">Reflection</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="page-intro">
+      <h1 class="page-title">Computing Across Domains</h1>
+      <p class="page-lead">
+        How computing serves fields outside software engineering, an assessment of an emerging technology, and a documented local technology need.
+      </p>
+      <nav class="section-jump-nav" aria-label="Domain sections">
+        <a class="jump-link" href="#applied-fields">Applied Fields</a>
+        <a class="jump-link" href="#emerging-tech">Emerging Tech</a>
+        <a class="jump-link" href="#local-needs">Local Needs</a>
+        <a class="jump-link" href="#sources-heading">Sources</a>
+      </nav>
+    </div>
+
+    <section id="applied-fields" class="page-section" aria-labelledby="applied-heading">
+          <h2 id="applied-heading" class="section-heading">Computing in Other Fields</h2>
+          <div class="card-grid">
+            <article class="card">
+              <h3>Healthcare</h3>
+              <p class="artifact-meta">Electronic Health Records &middot; Clinical Decision Support</p>
+              <p>
+                <strong>What computing does:</strong> Hospitals and rural health units use electronic health record (EHR) databases and barcode medication verification to store patient histories, flag drug allergies, and coordinate lab results across departments.
+              </p>
+              <p>
+                <strong>Why it matters here:</strong> In Camarines Sur, patients often travel from nearby municipalities to regional clinics; digital records prevent lost paper charts and reduce duplicate diagnostic tests.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Disaster Risk Reduction &amp; Response</h3>
+              <p class="artifact-meta">Telemetry Sensors &middot; GIS Hazard Mapping</p>
+              <p>
+                <strong>What computing does:</strong> Automated rain gauges, river-level sensors, and geographic information systems (GIS) stream real-time weather data into models that forecast flooding and guide evacuation routing.
+              </p>
+              <p>
+                <strong>Why it matters here:</strong> The Bicol region faces frequent typhoons and low-lying river basin flooding, so timely sensor-driven alerts give barangay responders hours of extra preparation time.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section id="emerging-tech" aria-labelledby="emerging-heading">
+          <h2 id="emerging-heading" class="section-heading">Emerging Technology: Large Language Models</h2>
+          <p>
+            Large language models (LLMs) are neural networks trained on vast collections of text to predict and generate human-like language. When given a prompt, an LLM analyzes patterns across billions of learned parameters to summarize documents, translate languages, or draft code. Because they do not reason or verify facts the way humans do, their outputs must always be checked against primary sources. Used thoughtfully, they act as fast research assistants and tutoring aids rather than replacements for human judgment.
+          </p>
+
+          <div class="table-scroll" tabindex="0" role="region" aria-labelledby="llm-table-caption">
+            <table>
+              <caption id="llm-table-caption">Benefits and risks of Large Language Models in education and public work</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Dimension</th>
+                  <th scope="col">Benefit</th>
+                  <th scope="col">Risk</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Learning &amp; Tutoring</th>
+                  <td>Explains unfamiliar programming errors and concepts on demand in plain language.</td>
+                  <td>Students may copy generated solutions without understanding the underlying logic.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Information Accuracy</th>
+                  <td>Summarizes long technical manuals and policies in seconds.</td>
+                  <td>Can fabricate plausible-sounding citations or outdated facts (hallucinations).</td>
+                </tr>
+                <tr>
+                  <th scope="row">Privacy &amp; Data</th>
+                  <td>Streamlines drafting routine templates and public advisories.</td>
+                  <td>Pasting sensitive personal or institutional data into cloud prompts risks exposure.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section id="local-needs" aria-labelledby="local-heading">
+          <h2 id="local-heading" class="section-heading">A Local Technology Need</h2>
+          <div class="needs-grid">
+            <article class="needs-item">
+              <h3>The Need</h3>
+              <p>During heavy monsoon rains and typhoons, residents in flood-prone barangays in Bato often rely on scattered social media posts for road passability and evacuation center capacity updates.</p>
+            </article>
+            <article class="needs-item">
+              <h3>Who Is Affected</h3>
+              <p>Commuters, students, senior citizens, and local emergency volunteers who need verified, low-bandwidth advisories when mobile data connections weaken.</p>
+            </article>
+            <article class="needs-item">
+              <h3>A Computing Solution</h3>
+              <p>A lightweight, mobile-first web portal backed by a simple status table updated by designated barangay coordinators, paired with SMS fallback alerts for offline phones.</p>
+            </article>
+            <article class="needs-item">
+              <h3>A Risk to Manage</h3>
+              <p>Unverified rumors or stale status entries could mislead residents; role-based coordinator logins and visible timestamps on every advisory are essential.</p>
+            </article>
+          </div>
+        </section>
+      <aside class="aside-panel aside-full" aria-labelledby="sources-heading">
+        <h2 id="sources-heading">Sources</h2>
+        <ul>
+          <li>
+            <cite>Project NOAH &amp; DOST-PAGASA Flood Monitoring</cite> &mdash;
+            <a href="https://noah.up.edu.ph/" target="_blank" rel="noopener noreferrer">noah.up.edu.ph</a>
+          </li>
+          <li>
+            <cite>World Health Organization: Digital Health &amp; EHRs</cite> &mdash;
+            <a href="https://www.who.int/health-topics/digital-health" target="_blank" rel="noopener noreferrer">who.int</a>
+          </li>
+          <li>
+            <cite>NIST AI Risk Management Framework</cite> &mdash;
+            <a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener noreferrer">nist.gov</a>
+          </li>
+        </ul>
+      </aside>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Ramon James A. Bartilet &middot; BSCS-1B &middot; Camarines Sur Polytechnic Colleges &middot; 2026</p>
+      <ul class="footer-links" aria-label="Footer navigation">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="projects.html">Projects</a></li>
-        <li><a href="domains.html" class="active" aria-current="page">Domains</a></li>
+        <li><a href="domains.html">Domains</a></li>
         <li><a href="reflections.html">Reflections</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-    </nav>
-  </header>
-
-  <main id="main-content">
-    <h1>Computing Across Domains</h1>
-
-    <!-- Keep these section ids exactly as written (Part C). -->
-    <section id="applied-fields" aria-labelledby="applied-heading">
-      <h2 id="applied-heading">Computing in Other Fields</h2>
-      <!-- C1: at least two fields outside computing (healthcare, disaster response,
-           agriculture, education, games, finance, e-governance, ...).
-           For each field, write "What computing does" and "Why it matters here"
-           in your own words. -->
-    </section>
-
-    <section id="emerging-tech" aria-labelledby="emerging-heading">
-      <h2 id="emerging-heading">Emerging Technology</h2>
-      <!-- C2: one emerging technology explained in plain language, 3-5 sentences.
-
-           C3: accessible table with <caption>, a header row of <th scope="col">,
-           and row headers <th scope="row">, showing at least one benefit and one risk.
-           If the table can be wider than 320 px, wrap it like this:
-           <div class="table-scroll" tabindex="0" role="region" aria-labelledby="...">
-             <table> ... </table>
-           </div>
-      -->
-    </section>
-
-    <section id="local-needs" aria-labelledby="local-heading">
-      <h2 id="local-heading">A Local Technology Need</h2>
-      <!-- C4: one local need from your barangay, municipality, school, or a local
-           business, documented under four headings:
-           The need / Who is affected / A computing solution / A risk to manage.
-           Describe people in general terms only (no names or private details). -->
-    </section>
-
-    <aside aria-labelledby="sources-heading">
-      <h2 id="sources-heading">Sources</h2>
-      <!-- C5: at least three sources linked to the original sites.
-           External links: target="_blank" rel="noopener noreferrer".
-           Titles of books or lessons go in <cite>.
-           Example:
-           <ul>
-             <li><cite>Web Development Foundations</cite> - <a href="https://example.com" target="_blank" rel="noopener noreferrer">example.com</a></li>
-           </ul>
-      -->
-    </aside>
-  </main>
-
-  <footer>
-    <p>Ramon James A. Bartilet &middot; CCCS 101 E-Portfolio &middot; 2026</p>
+    </div>
   </footer>
 </body>
 </html>
