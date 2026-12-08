@@ -3,69 +3,103 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Reflections on digital citizenship and growth as a computing student, using the What? So What? Now What? model.">
-  <title>Reflections | CCCS 101 E-Portfolio</title>
+  <meta name="description" content="Reflections on digital citizenship and growth as a computing student by Ramon James A. Bartilet, using the What? So What? Now What? model.">
+  <title>Reflections | Ramon James A. Bartilet E-Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,400;0,700;1,700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <header>
-    <nav aria-label="Main">
-      <ul>
+  <header class="site-header">
+    <div class="header-inner">
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="domains.html">Domains</a></li>
+          <li><a href="reflections.html" class="active" aria-current="page">Reflection</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div class="page-intro">
+      <h1 class="page-title">Reflections</h1>
+      <p class="page-lead">
+        Honest reflections on digital citizenship and my growth across CCCS 101 using the What? So What? Now What? model.
+      </p>
+      <nav class="section-jump-nav" aria-label="Reflection sections">
+        <a class="jump-link" href="#digital-citizenship">Digital Citizenship</a>
+        <a class="jump-link" href="#growth">Growth as a Computing Student</a>
+        <a class="jump-link" href="#commitments-heading">Commitments</a>
+      </nav>
+    </div>
+
+    <div class="content-with-aside">
+      <div>
+        <section id="digital-citizenship" aria-labelledby="citizenship-heading">
+          <h2 id="citizenship-heading" class="section-heading">Digital Citizenship</h2>
+          <article class="reflection">
+            <h3>Responsible Citation, Privacy, and AI Use in Coursework</h3>
+            <p>
+              <strong>What?</strong> During our CCCS 101 ethics discussions and while building this e-portfolio, I had to decide what personal details belonged online and how to use reference tools without letting them replace my own writing.
+            </p>
+            <p>
+              <strong>So what?</strong> Publishing an e-portfolio on GitHub Pages means anyone can inspect my pages and repository history. Sharing private data such as a home address or student ID creates real security risks, while submitting unverified or unattributed work undermines my credibility as a student leader in JPCS-CSPC.
+            </p>
+            <p>
+              <strong>Now what?</strong> I will audit every page before pushing to confirm zero private identifiers are exposed, cite external sources in a dedicated section, and explain every line of code I commit in my own words.
+            </p>
+          </article>
+        </section>
+
+        <section id="growth" aria-labelledby="growth-heading">
+          <h2 id="growth-heading" class="section-heading">Growth as a Computing Student</h2>
+          <article class="reflection">
+            <h3>From Pseudocode Fundamentals to Real CLI, Web, and Team Builds</h3>
+            <p>
+              <strong>What?</strong> Across CCCS 101, I progressed from writing pseudocode and trace tables in my compiled learning tasks to building a Python CLI Lab Log Booking System, an interactive ROTC Finals Reviewer with a 3D M16 viewer, and mission design for our hackathon game <em>Odysseus-2: Last Signal</em>.
+            </p>
+            <p>
+              <strong>So what?</strong> Moving from classroom exercises to working tools showed me that clear logic, virtual environment isolation, and structured specs matter just as much in team game development and personal web apps as they do in lab assignments.
+            </p>
+            <p>
+              <strong>Now what?</strong> I will keep testing my code with trace cases before implementation, document every project in version control, and refine my responsive web skills for future builds.
+            </p>
+          </article>
+        </section>
+      </div>
+
+      <aside class="aside-panel" aria-labelledby="commitments-heading">
+        <h2 id="commitments-heading">My Digital Citizenship Commitments</h2>
+        <ul>
+          <li>Never publish home addresses, phone numbers, birthdays, or student ID numbers on public repositories.</li>
+          <li>Verify every fact and citation against primary documentation before including it in reports or web pages.</li>
+          <li>Test all public web projects for keyboard navigation, skip links, and 4.5:1 text contrast.</li>
+          <li>Respect open-source licenses and credit external media creators in captions and source lists.</li>
+        </ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>Ramon James A. Bartilet &middot; BSCS-1B &middot; Camarines Sur Polytechnic Colleges &middot; 2026</p>
+      <ul class="footer-links" aria-label="Footer navigation">
         <li><a href="index.html">Home</a></li>
         <li><a href="about.html">About</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="domains.html">Domains</a></li>
-        <li><a href="reflections.html" class="active" aria-current="page">Reflections</a></li>
+        <li><a href="reflections.html">Reflections</a></li>
         <li><a href="contact.html">Contact</a></li>
       </ul>
-    </nav>
-  </header>
-
-  <main id="main-content">
-    <h1>Reflections</h1>
-    <p>Honest reflections on what I learned and what I will do differently.</p>
-
-    <!-- Keep these section ids exactly as written (Part D).
-         Each reflection is an <article class="reflection"> in the first person,
-         about 80-150 words, following What? So What? Now What?
-         Example structure:
-         <article class="reflection">
-           <h3>Reflection title</h3>
-           <p><strong>What?</strong> ...</p>
-           <p><strong>So what?</strong> ...</p>
-           <p><strong>Now what?</strong> ...</p>
-         </article>
-    -->
-
-    <section id="digital-citizenship" aria-labelledby="citizenship-heading">
-      <h2 id="citizenship-heading">Digital Citizenship</h2>
-      <!-- D1: one reflection on computing ethics or digital citizenship,
-           linked to a real activity (ethics case study, a privacy issue,
-           the use of AI tools in coursework, ...). -->
-    </section>
-
-    <section id="growth" aria-labelledby="growth-heading">
-      <h2 id="growth-heading">Growth as a Computing Student</h2>
-      <!-- D2: one reflection on your growth across the course,
-           mentioning at least one specific skill or problem. -->
-    </section>
-
-    <aside aria-labelledby="commitments-heading">
-      <h2 id="commitments-heading">My Digital Citizenship Commitments</h2>
-      <!-- D4: at least four specific commitments. -->
-      <ul>
-        <li>[Commitment one]</li>
-        <li>[Commitment two]</li>
-        <li>[Commitment three]</li>
-        <li>[Commitment four]</li>
-      </ul>
-    </aside>
-  </main>
-
-  <footer>
-    <p>Ramon James A. Bartilet &middot; CCCS 101 E-Portfolio &middot; 2026</p>
+    </div>
   </footer>
 </body>
 </html>
