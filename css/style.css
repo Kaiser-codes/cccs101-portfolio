@@ -401,6 +401,17 @@ main {
   color: var(--color-text);
 }
 
+/* Role tagline under the quote (feedback #7) */
+.hero-subtitle {
+  margin-top: 0.5rem;
+  font-family: var(--font-sans);
+  font-size: clamp(0.72rem, 1.4vw, 0.9rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
 .hero-social-vertical {
   position: absolute;
   left: clamp(1.5rem, 6vw, 5rem);
@@ -1520,6 +1531,10 @@ tbody th[scope="row"] {
 
   .hero-stage > *:nth-child(4) {
     animation-delay: 0.36s;
+  }
+
+  .hero-stage > *:nth-child(5) {
+    animation-delay: 0.48s;
   }
 
   @keyframes page-in {
