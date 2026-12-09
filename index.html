@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inria+Serif:ital,wght@0,400;0,700;1,700&family=Poppins:wght@300;400;500;600;700&family=Roboto:ital,wght@0,200;0,300;0,700;1,300&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" type="image/png" href="assets/images/logo-jpcs.png">
   <script src="js/theme.js" defer></script>
 </head>
 <body>
@@ -218,13 +219,18 @@
               <img src="assets/images/odysseus-2-combined.webp" alt="Combined screenshot of Odysseus-2: Last Signal showing the pixel-art Mars title menu on top and the Expedition Roster credits below listing Ramon James Bartilet as Game Designer and Mission Designer." width="1000" height="948">
               <figcaption>Title screen and Expedition Roster credits from our hackathon game build, where I served as Game Designer and Mission Designer.</figcaption>
             </figure>
-            <figure>
-              <iframe class="embed-frame" src="https://odysseus2lastsignal.vercel.app/" title="Odysseus-2: Last Signal live web build" loading="lazy"></iframe>
-              <figcaption>Live embedded build of Odysseus-2: Last Signal hosted on Vercel.</figcaption>
-            </figure>
+            <input type="checkbox" class="game-max-input" id="game-max-toggle" aria-label="Toggle expanded game view">
+            <div class="game-embed-wrap">
+              <label class="game-close-btn" for="game-max-toggle"><span class="game-close-icon" aria-hidden="true">&times;</span><span class="visually-hidden">Close expanded game view</span></label>
+              <figure>
+                <iframe class="embed-frame" src="https://odysseus2lastsignal.vercel.app/" title="Odysseus-2: Last Signal live web build" loading="lazy" allowfullscreen></iframe>
+                <figcaption>Live embedded build of Odysseus-2: Last Signal hosted on Vercel.</figcaption>
+              </figure>
+            </div>
             <p><strong>What I did:</strong> Collaborating with a six-member hackathon team, I designed mission progression, challenge scenarios, and gameplay pacing for a 30-sol Mars survival expedition.</p>
             <p><strong>What I learned:</strong> Working across programming, narrative, UI/UX, and QA roles taught me how clear design specs keep a multi-person team aligned under hackathon deadlines.</p>
             <div class="card-actions">
+              <label class="btn game-max-btn" for="game-max-toggle"><span class="game-max-text-open">Maximize Game</span><span class="game-max-text-close">Minimize Game</span></label>
               <a class="btn" href="https://odysseus2lastsignal.vercel.app/" target="_blank" rel="noopener noreferrer">Open Live Game</a>
             </div>
           </article>

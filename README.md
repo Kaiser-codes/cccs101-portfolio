@@ -9,7 +9,7 @@
 
 - `index.html`: Home page matching the Figma landing layout with scrollable showcase sections and section jump links
 - `about.html`: About Me profile, JPCS-CSPC and The NNHS Pencil / Ang Panulat affiliations, program details, and skills
-- `projects.html`: Curated artifacts across computational thinking, systems/CLI, and networking/security
+- `projects.html`: Curated artifacts across computational thinking, systems/CLI, networking/security, and hackathon & personal builds (including the live Odysseus-2 game embed)
 - `domains.html`: Computing in healthcare and disaster response, LLM analysis table, local flood advisory need, and sources
 - `reflections.html`: Digital citizenship and growth reflections using the What? So What? Now What? model
 - `contact.html`: Accessible contact form and external profile links
@@ -28,8 +28,12 @@ cccs101-portfolio/
 ├── .gitignore
 ├── css/
 │   └── style.css
+├── js/
+│   └── theme.js
 └── assets/
-    └── images/
+    ├── docs/
+    ├── images/
+    └── projects/
 ```
 
 ## Notes
