@@ -1739,3 +1739,148 @@ nav a:not(.active):hover .nav-glide {
     }
   }
 }
+
+/* ==========================================================================
+   21. EXPANDED GAME EMBED (pure CSS - no JavaScript)
+   Checkbox hack like section 19: the "Maximize Game" label checks
+   .game-max-input and the embed wrapper grows into a wide panel. It is
+   NOT fullscreen - fixed insets leave the portfolio visible (dimmed by
+   the body::after backdrop) around the panel, and the panel itself is
+   styled like the other containers: surface card, red top accent
+   (same as .aside-panel). The x label at the top-right unchecks the
+   box to close it.
+   ========================================================================== */
+/* Visually hidden but still focusable/clickable via its labels */
+.game-max-input,
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.game-embed-wrap {
+  position: relative;
+}
+
+/* Close (x) button: only shown while expanded */
+.game-close-btn {
+  display: none;
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+  width: 2.75rem;
+  height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background-color: var(--color-surface-elevated);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: border-color var(--duration) ease, color var(--duration) ease, transform var(--duration-fast) var(--ease-out);
+}
+
+.game-close-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  transform: scale(1.08);
+}
+
+.game-close-icon {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Keyboard focus ring lands on the visible buttons */
+.card:has(.game-max-input:focus-visible) .game-max-btn,
+.card:has(.game-max-input:focus-visible) .game-close-btn {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* Button text swaps Maximize/Minimize (close x also unchecks) */
+.game-max-text-close {
+  display: none;
+}
+
+html:has(.game-max-input:checked) .game-max-text-open {
+  display: none;
+}
+
+html:has(.game-max-input:checked) .game-max-text-close {
+  display: inline;
+}
+
+/* Expanded panel: wide, inset from the viewport edges so the portfolio
+   stays visible behind/around it - not fullscreen. Card styling with
+   the red top accent used by .aside-panel. */
+html:has(.game-max-input:checked) .game-embed-wrap {
+  position: fixed;
+  inset: 4dvh 3vw;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  padding: 1rem;
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-top: 3px solid var(--color-primary);
+  border-radius: var(--radius);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.35);
+}
+
+html:has(.game-max-input:checked) .game-close-btn {
+  display: flex;
+}
+
+/* Game fills the panel instead of keeping its 16/10 inline size */
+html:has(.game-max-input:checked) .game-embed-wrap figure {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  margin: 0;
+}
+
+html:has(.game-max-input:checked) .embed-frame {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  aspect-ratio: auto;
+}
+
+/* Dimmed backdrop (portfolio still faintly visible), background scroll
+   locked, and entrance/scroll animations on the panel's ancestors
+   removed so they cannot trap the fixed panel inside a transformed
+   ancestor. Scoped to ancestors only, so other sections/cards do not
+   snap when toggling. No entrance animation on the panel itself:
+   fading/scaling an ancestor of the cross-origin game iframe ghosts
+   and flickers (B04). */
+html:has(.game-max-input:checked) {
+  overflow: hidden;
+}
+
+html:has(.game-max-input:checked) body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  background-color: rgb(0 0 0 / 0.55);
+  pointer-events: none;
+}
+
+html:has(.game-max-input:checked) main:has(.game-max-input),
+html:has(.game-max-input:checked) .page-section:has(.game-max-input),
+html:has(.game-max-input:checked) .card:has(.game-max-input) {
+  animation: none;
+}
+
+/* Hover lift on the card ancestor would drag the fixed panel with it */
+html:has(.game-max-input:checked) .card:has(.game-max-input):hover {
+  transform: none;
+}
