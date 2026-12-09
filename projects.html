@@ -40,20 +40,67 @@
         My academic submissions from CCCS 101 alongside my hackathon team build and personal web projects. Use the section links below or scroll to explore each project.
       </p>
       <nav class="section-jump-nav" aria-label="Project sections">
-        <a class="jump-link" href="#academic-projects">Academic Projects</a>
+        <a class="jump-link" href="#computational-thinking">Computational Thinking</a>
+        <a class="jump-link" href="#systems-cli">Systems &amp; CLI</a>
+        <a class="jump-link" href="#networking-security">Networking &amp; Security</a>
         <a class="jump-link" href="#beyond-classwork">Hackathon &amp; Personal Builds</a>
       </nav>
     </div>
 
-    <section id="academic-projects" class="page-section" aria-labelledby="academic-heading">
-      <h2 id="academic-heading" class="section-heading">Academic Projects</h2>
+    <section id="computational-thinking" class="page-section" aria-labelledby="ct-heading">
+      <h2 id="ct-heading" class="section-heading">Computational Thinking</h2>
       <div class="card-grid">
+        <article class="card">
+          <h3>Bicol River Flood Alert Flowchart</h3>
+          <p class="artifact-meta">CCCS 101 &middot; ACT2W3 Flowchart &middot; Task Decomposition &amp; Control Flow</p>
+          <figure>
+            <img src="assets/images/water-level-monitoring-flowchart.svg" alt="Flowchart for the Bicol River Telemetered Flood Alert Monitor looping 12 hours, updating peak water level, and branching across Normal, Alert, Pre-Evacuation, and Critical Evacuation thresholds." width="845" height="2576">
+            <figcaption>Control-flow diagram for my 12-hour flood-level monitoring algorithm in ACT2W3, mapping loop iteration and nested threshold branches.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I decomposed a 12-hour river-level monitoring problem into initialization, loop control, peak tracking, and four alert thresholds, then drew the end-to-end flowchart and verified it with a step-by-step trace table.</p>
+          <p><strong>What I learned:</strong> Checking thresholds in ascending order (`&lt; 3.0`, `&lt; 5.0`, `&lt; 7.0`, else critical) keeps nested decision branches mutually exclusive and prevents conflicting alerts.</p>
+        </article>
+
+        <article class="card">
+          <h3>Lab Logbook Input Validator Pseudocode</h3>
+          <p class="artifact-meta">fp_bartilet_lab_logbook &middot; Pseudocode (validators.py) &middot; Loops, Regex &amp; Bounds Checking</p>
+          <figure>
+            <pre><code>DEFINE CONSTANTS
+  STUDENT_NO_PATTERN = exactly 7 digits
+  PROGRAM_YEAR_PATTERN = program letters, dash, year 1-4, section letter
+  PC_NO_PATTERN = "PC-" followed by 1 or 2 digits
+  MAX_PC = 40
+
+FUNCTION ask_matching(prompt, pattern, error_message, cancellable = False) RETURNS text
+  REPEAT forever:
+    ASK user prompt and store cleaned uppercase answer in text
+    IF cancellable is True AND text is "0":
+      RAISE CancelInput
+    IF whole text matches pattern:
+      RETURN text
+    ELSE:
+      SHOW error_message
+
+FUNCTION ask_pc(cancellable = False) RETURNS pc_no
+  REPEAT forever:
+    SET pc_no = CALL ask_matching("PC number: ", PC_NO_PATTERN, "Example (PC-7 or PC-07)", cancellable)
+    SET number = digits captured in pc_no as integer
+    IF number &gt;= 1 AND number &lt;= MAX_PC:
+      RETURN "PC-" + number padded with zeros to 2 digits
+    ELSE:
+      SHOW "This lab has only PC-01 to PC-" + MAX_PC</code></pre>
+            <figcaption>Excerpt of the pseudocode for <code>validators.py</code> showing pattern matching, cancel handling, and zero-padded PC number normalization.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I wrote structured pseudocode for the input-validation module of my Lab Log Booking System before coding it in Python, specifying regex patterns, retry loops, and cancel exceptions.</p>
+          <p><strong>What I learned:</strong> Separating input cleaning and pattern validation into reusable helper functions eliminates duplicate retry loops across every menu prompt.</p>
+        </article>
+
         <article class="card">
           <h3>CCCS 101 Compiled Learning Tasks</h3>
           <p class="artifact-meta">CCCS 101 &middot; Compiled PDF Portfolio &middot; Computing Foundations &amp; Algorithms</p>
           <figure>
             <img src="assets/images/compiled-learning-tasks-cover.webp" alt="Cover page of CCCS 101 Introduction to Computing Compiled Learning Activities by Ramon James A. Bartilet, BSCS-1B, dated November 4, 2026." width="850" height="1100">
-            <figcaption>Cover page of my compiled CCCS 101 learning tasks and activities. Open the full PDF document below.</figcaption>
+            <figcaption>Cover page of my compiled CCCS 101 learning tasks covering Learning Task 1 and ACT2W3 algorithms, flowcharts, and trace tables.</figcaption>
           </figure>
           <p><strong>What I did:</strong> I compiled my CCCS 101 learning tasks covering computing history, discipline mapping, problem decomposition, flowcharts, pseudocode, and trace tables into one structured PDF submission.</p>
           <p><strong>What I learned:</strong> Documenting variable dictionaries and trace tables alongside flowcharts makes algorithmic logic easier to verify and explain step by step.</p>
@@ -62,7 +109,12 @@
             <a class="jump-link" href="assets/docs/compiled-learning-tasks.pdf" download>Download PDF</a>
           </div>
         </article>
+      </div>
+    </section>
 
+    <section id="systems-cli" class="page-section" aria-labelledby="systems-heading">
+      <h2 id="systems-heading" class="section-heading">Systems &amp; CLI</h2>
+      <div class="card-grid">
         <article class="card">
           <h3>Lab Log Booking System (Python CLI)</h3>
           <p class="artifact-meta">fp_bartilet_lab_logbook &middot; Python CLI Application &middot; Virtual Environments &amp; Terminal I/O</p>
@@ -72,6 +124,54 @@
           </figure>
           <p><strong>What I did:</strong> I built a command-line laboratory logbook in Python (<code>main.py</code>) that records student check-ins, displays daily logs, searches entries, separates staff login access, and saves data on exit.</p>
           <p><strong>What I learned:</strong> Running the application inside a dedicated <code>.venv</code> keeps dependencies isolated while clean menu separation protects staff controls from regular check-ins.</p>
+        </article>
+
+        <article class="card">
+          <h3>Lab Logbook Formatted CSV Dataset</h3>
+          <p class="artifact-meta">fp_bartilet_lab_logbook &middot; CSV Data Representation &middot; Structured Log Storage</p>
+          <figure>
+            <pre><code>log_id,date,time,student_no,name,program_year,year_level,pc_no
+LOG-0001,2026-12-04,12:19,261XXXX,Ramon James Bartilet,BSCS-1B,1,PC-02
+LOG-0002,2026-12-04,12:20,261XXXX,Student B (Masked),BSIT-2B,2,PC-01
+LOG-0003,2026-12-04,12:21,123XXXX,Student C (Masked),BSCS-3C,3,PC-03</code></pre>
+            <figcaption>Sample CSV output generated by the Lab Log Booking System (student IDs and peer names masked for privacy).</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I designed a consistent 8-column CSV schema (<code>log_id</code>, <code>date</code>, <code>time</code>, <code>student_no</code>, <code>name</code>, <code>program_year</code>, <code>year_level</code>, <code>pc_no</code>) so daily terminal check-ins persist cleanly to disk.</p>
+          <p><strong>What I learned:</strong> Normalizing fields like zero-padded <code>PC-01</code> stations and ISO dates (<code>YYYY-MM-DD</code>) makes plain-text CSV logs easy to search, sort, and audit without a database server.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="networking-security" class="page-section" aria-labelledby="netsec-heading">
+      <h2 id="netsec-heading" class="section-heading">Networking &amp; Security</h2>
+      <div class="card-grid">
+        <article class="card">
+          <h3>Role Separation &amp; Input Sanitization</h3>
+          <p class="artifact-meta">fp_bartilet_lab_logbook &middot; Defensive Coding &middot; Access Control &amp; Input Validation</p>
+          <figure>
+            <ul>
+              <li><strong>Menu Isolation:</strong> Regular student check-ins (options <code>1&ndash;3</code>) are separated from privileged administrative actions behind <code>9 Staff Login</code>.</li>
+              <li><strong>Allowlist Regex:</strong> <code>STUDENT_NO_PATTERN</code> enforces exact 7-digit IDs and <code>PROGRAM_YEAR_PATTERN</code> restricts year digits to <code>1&ndash;4</code>.</li>
+              <li><strong>Bounds &amp; Whitespace Cleaning:</strong> <code>clean_text()</code> normalizes spacing and <code>ask_pc()</code> rejects stations outside <code>PC-01</code>&ndash;<code>PC-40</code>.</li>
+            </ul>
+            <figcaption>Security and data-integrity controls implemented across <code>main.py</code> and <code>validators.py</code> in the Lab Log Booking System.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I enforced strict allowlist regex validation and bounds checking on every user prompt and separated administrative staff controls from the public check-in menu.</p>
+          <p><strong>What I learned:</strong> Validating and normalizing untrusted input at the entry point prevents malformed records from corrupting stored CSV logs.</p>
+        </article>
+
+        <article class="card">
+          <h3>Network &amp; Security Discipline Scenarios</h3>
+          <p class="artifact-meta">CCCS 101 &middot; Learning Task 1 Part 2 &middot; Cryptography &amp; Campus Infrastructure</p>
+          <figure>
+            <ul>
+              <li><strong>Post-Quantum Cryptographic Hashing (CS):</strong> Requires mathematical proofs and algorithmic analysis to design collision-resistant hash functions.</li>
+              <li><strong>Secure Campus VLANs &amp; Directory Services (IT):</strong> Requires configuring segmented virtual networks, access directories, and automated server backups.</li>
+            </ul>
+            <figcaption>Applied networking and cybersecurity scenarios analyzed in my Learning Task 1 ACM/IEEE computing discipline matrix.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I evaluated workplace scenarios in Learning Task 1 to distinguish theoretical security research (Computer Science) from operational network segmentation and backup administration (Information Technology).</p>
+          <p><strong>What I learned:</strong> Strong cybersecurity relies on both sound cryptographic algorithms at the software layer and properly segmented VLANs and backups at the infrastructure layer.</p>
         </article>
       </div>
     </section>
