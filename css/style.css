@@ -1017,14 +1017,13 @@ tbody th[scope="row"] {
   max-width: 1440px;
   margin-inline: auto;
   padding: 0;
-  container-type: inline-size;
 }
 
 .about-page .about-split {
   position: relative;
   display: block;
   max-width: none;
-  min-height: 64.44cqw;
+  min-height: min(64.44vw, 927.94px);
   padding: 0;
   overflow: hidden;
 }
@@ -1033,9 +1032,9 @@ tbody th[scope="row"] {
 .about-page .about-split::before {
   content: "";
   position: absolute;
-  top: 2.5cqw;
-  left: 53.19cqw;
-  width: 60.83cqw;
+  top: min(2.5vw, 36px);
+  left: min(53.19vw, 765.94px);
+  width: min(60.83vw, 875.95px);
   aspect-ratio: 1;
   border-radius: 50%;
   background: var(--color-primary);
@@ -1044,37 +1043,37 @@ tbody th[scope="row"] {
 .about-page .about-copy {
   position: relative;
   z-index: 1;
-  width: 52.1cqw;
+  width: min(52.1vw, 750.24px);
   max-width: none;
-  padding: 2.95cqw 0 0 4.93cqw;
+  padding: min(2.95vw, 42.48px) 0 0 min(4.93vw, 70.99px);
 }
 
 .about-page .about-copy .page-title {
-  margin: 0 0 1.55cqw;
-  font-size: 6.67cqw;
+  margin: 0 0 min(1.55vw, 22.32px);
+  font-size: min(6.67vw, 96.05px);
   line-height: 1.1;
   letter-spacing: 0;
   white-space: nowrap;
 }
 
 .about-page .about-copy p {
-  margin: 0 0 1.944cqw;
+  margin: 0 0 min(1.944vw, 27.99px);
   font-family: "Roboto", var(--font-sans);
-  font-size: 1.667cqw;
+  font-size: min(1.667vw, 24px);
   font-weight: 200;
-  line-height: 1.944cqw;
+  line-height: min(1.944vw, 27.99px);
   letter-spacing: 0.1em;
 }
 
 .about-page .social-row {
   width: auto;
-  height: 2.22cqw;
-  margin: 1.82cqw 0 0;
-  gap: 2.8cqw;
+  height: min(2.22vw, 31.97px);
+  margin: min(1.82vw, 26.21px) 0 0;
+  gap: min(2.8vw, 40.32px);
 }
 
 .about-page .social-row li {
-  flex: 0 0 2.22cqw;
+  flex: 0 0 min(2.22vw, 31.97px);
 }
 
 .about-page .social-row .social-icon-link img {
@@ -1084,9 +1083,9 @@ tbody th[scope="row"] {
 /* Portrait: the PNG has empty space around the person, so the box is large */
 .about-page .portrait-stage {
   position: absolute;
-  top: -2.29cqw;
-  left: 41.74cqw;
-  width: 70.42cqw;
+  top: max(-2.29vw, -32.98px);
+  left: min(41.74vw, 601.06px);
+  width: min(70.42vw, 1014.05px);
   display: block;
 }
 
@@ -1120,9 +1119,9 @@ tbody th[scope="row"] {
 
   .about-page .about-split::before {
     top: auto;
-    bottom: -18cqw;
-    left: 8cqw;
-    width: 84cqw;
+    bottom: -18vw;
+    left: 8vw;
+    width: 84vw;
   }
 
   .about-page .about-copy {
@@ -1132,7 +1131,7 @@ tbody th[scope="row"] {
 
   .about-page .about-copy .page-title {
     margin-bottom: 1rem;
-    font-size: clamp(2.5rem, 11cqw, 5rem);
+    font-size: clamp(2.5rem, 11vw, 5rem);
   }
 
   .about-page .about-copy p {
@@ -1157,16 +1156,16 @@ tbody th[scope="row"] {
     position: relative;
     top: auto;
     left: auto;
-    width: min(140cqw, 850px);
+    width: min(140vw, 850px);
     align-self: center;
     flex-shrink: 0;
-    margin: max(-12cqw, -73px) 0 max(-7cqw, -42px);
+    margin: max(-12vw, -73px) 0 max(-7vw, -42px);
   }
 }
 
 /* ==========================================================================
    16. ABOUT PAGE AFFILIATIONS - exact desktop layout
-   Copied from about me 2.png and about me 3.png (1440px frame, 1cqw = 14.4px).
+   Copied from about me 2.png and about me 3.png (1440px frame, min(1vw, 14.4px) = 14.4px).
    Desktop only: at 900px and below the original stacked layout is used.
    Each .affiliation-block is its own container, so its children use cqw.
    ========================================================================== */
@@ -1178,7 +1177,6 @@ tbody th[scope="row"] {
   }
 
   .about-page .affiliation-block {
-    container-type: inline-size;
     display: flex;
     align-items: flex-start;
     gap: 0;
@@ -1190,22 +1188,22 @@ tbody th[scope="row"] {
   /* Gap between the two blocks (188px in the design) */
   .about-page .affiliation-block + .affiliation-block {
     margin-top: min(13.06vw, 188px);
-    padding-bottom: 5cqw;
+    padding-bottom: min(5vw, 72px);
   }
 
   /* Description text: Roboto Light, 19px on 23px lines, blank line between paragraphs */
   .about-page .affiliation-desc {
     flex: none;
-    width: 29.3cqw;
-    margin-left: 5.07cqw;
+    width: min(29.3vw, 421.92px);
+    margin-left: min(5.07vw, 73.01px);
   }
 
   .about-page .affiliation-desc p {
-    margin: 0 0 1.6cqw;
+    margin: 0 0 min(1.6vw, 23.04px);
     font-family: "Roboto", var(--font-sans);
-    font-size: 1.32cqw;
+    font-size: min(1.32vw, 19.01px);
     font-weight: 300;
-    line-height: 1.6cqw;
+    line-height: min(1.6vw, 23.04px);
     letter-spacing: 0;
     color: var(--color-text);
   }
@@ -1221,21 +1219,21 @@ tbody th[scope="row"] {
   /* Emblem + organisation name */
   .about-page .affiliation-emblem {
     flex: none;
-    width: 27.3cqw;
+    width: min(27.3vw, 393.12px);
     gap: 0;
   }
 
   /* JPCS coin: the PNG has transparent padding, so the 600px image is drawn at
-     707px (49.1cqw), centred in the frame, and pulled up/sideways so the visible
+     707px (min(49.1vw, 707.04px)), centred in the frame, and pulled up/sideways so the visible
      coin lands exactly where it is in the mockup (x 502-925, y 265-700). */
   .about-page .affiliation-block:first-of-type .affiliation-emblem {
-    width: 49.1cqw;
-    margin: -8.75cqw -10cqw 0 -8.82cqw;
+    width: min(49.1vw, 707.04px);
+    margin: max(-8.75vw, -126px) max(-10vw, -144px) 0 max(-8.82vw, -127.01px);
   }
 
   .about-page .affiliation-block:first-of-type .affiliation-org-name {
-    margin-top: -7.85cqw;
-    transform: translateX(1.63cqw);
+    margin-top: max(-7.85vw, -113.04px);
+    transform: translateX(min(1.63vw, 23.47px));
   }
 
   .about-page .affiliation-emblem img {
@@ -1246,11 +1244,11 @@ tbody th[scope="row"] {
 
   .about-page .affiliation-org-name {
     flex: none;
-    width: 46cqw;
-    margin-top: 2.3cqw;
-    transform: translateX(2.2cqw);
-    font-size: 2.5cqw;
-    line-height: 4.17cqw;
+    width: min(46vw, 662.4px);
+    margin-top: min(2.3vw, 33.12px);
+    transform: translateX(min(2.2vw, 31.68px));
+    font-size: min(2.5vw, 36px);
+    line-height: min(4.17vw, 60.05px);
     letter-spacing: 0;
   }
 
@@ -1258,29 +1256,29 @@ tbody th[scope="row"] {
   .about-page .affiliation-positions {
     flex: 1;
     min-width: 0;
-    margin-right: 2cqw;
+    margin-right: min(2vw, 28.8px);
     text-align: right;
   }
 
   .about-page .positions-label {
-    margin-bottom: 2.43cqw;
+    margin-bottom: min(2.43vw, 34.99px);
     font-family: "Roboto", var(--font-sans);
-    font-size: 1.94cqw;
+    font-size: min(1.94vw, 27.94px);
     font-weight: 300;
-    line-height: 2.43cqw;
+    line-height: min(2.43vw, 34.99px);
     letter-spacing: 0;
   }
 
   .about-page .positions-list {
-    gap: 2.43cqw;
+    gap: min(2.43vw, 34.99px);
   }
 
   .about-page .position-role,
   .about-page .position-years {
     margin-left: auto;
     font-family: "Roboto", var(--font-sans);
-    font-size: 1.94cqw;
-    line-height: 2.43cqw;
+    font-size: min(1.94vw, 27.94px);
+    line-height: min(2.43vw, 34.99px);
     letter-spacing: 0;
     color: var(--color-text);
   }
@@ -1295,26 +1293,26 @@ tbody th[scope="row"] {
 
   /* ---- Block 2: The NNHS Pencil (about me 3.png) ---- */
   .about-page .affiliation-block + .affiliation-block .affiliation-desc {
-    width: 28.9cqw;
-    margin-left: 2.7cqw;
-    margin-top: 1.67cqw;
+    width: min(28.9vw, 416.16px);
+    margin-left: min(2.7vw, 38.88px);
+    margin-top: min(1.67vw, 24.05px);
   }
 
   .about-page .affiliation-block + .affiliation-block .affiliation-emblem {
-    width: 27.3cqw;
-    margin-left: 4.86cqw;
+    width: min(27.3vw, 393.12px);
+    margin-left: min(4.86vw, 69.98px);
   }
 
   .about-page .affiliation-block + .affiliation-block .affiliation-org-name {
-    width: 52cqw;
-    margin-top: 4.8cqw;
+    width: min(52vw, 748.8px);
+    margin-top: min(4.8vw, 69.12px);
     transform: none;
     white-space: nowrap;
   }
 
   .about-page .affiliation-block + .affiliation-block .affiliation-positions {
-    margin-top: 4.13cqw;
-    margin-right: 6.94cqw;
+    margin-top: min(4.13vw, 59.47px);
+    margin-right: min(6.94vw, 99.94px);
   }
 
   /* "English Radio / Broadcaster" breaks onto two lines */
