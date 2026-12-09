@@ -1572,9 +1572,6 @@ tbody th[scope="row"] {
     .aside-panel,
     .affiliation-block,
     .table-scroll,
-    .rule-heading:not(.rule-heading-serif),
-    .section-heading,
-    .page-intro,
     .content-with-aside,
     .about-split {
       animation: reveal-up linear both;
@@ -1582,18 +1579,31 @@ tbody th[scope="row"] {
       animation-range: entry 0% entry 35%;
     }
 
-    /* Rule lines beside section headings grow outward from the text */
+    /* Short headings: entry % is relative to their own tiny height, so
+       they finished fading in within a few px of scrolling and popped
+       (flicked) at the viewport edge. Cover % is relative to viewport
+       travel, so they fade in gradually while entering. */
+    .rule-heading:not(.rule-heading-serif),
+    .section-heading,
+    .page-intro {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 25%;
+    }
+
+    /* Rule lines beside section headings grow outward from the text
+       (cover range like the headings themselves, so they do not pop) */
     .rule-heading:not(.rule-heading-serif)::before {
       animation: rule-grow linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 45%;
+      animation-range: entry 0% cover 25%;
       transform-origin: right;
     }
 
     .rule-heading:not(.rule-heading-serif)::after {
       animation: rule-grow linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 45%;
+      animation-range: entry 0% cover 25%;
       transform-origin: left;
     }
 
