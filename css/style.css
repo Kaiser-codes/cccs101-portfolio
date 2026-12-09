@@ -1322,3 +1322,57 @@ tbody th[scope="row"] {
     max-width: 10em;
   }
 }
+
+/* --------------------------------------------------------------------------
+   17. ABOUT PAGE PROFILE DETAILS, SKILLS & ASIDE (Requirement A8)
+   -------------------------------------------------------------------------- */
+.about-page .about-details-section {
+  max-width: 1120px;
+  margin-inline: auto;
+  padding: var(--space-lg) var(--space-md) var(--space-xl);
+}
+
+.about-page .about-details-section .rule-heading-italic {
+  margin-bottom: var(--space-lg);
+}
+
+.about-details-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+.profile-dl {
+  display: grid;
+  grid-template-columns: minmax(120px, 170px) minmax(0, 1fr);
+  gap: 0.65rem var(--space-md);
+  margin: 0;
+}
+
+.profile-dl dt {
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.profile-dl dd {
+  margin: 0;
+  color: var(--color-muted);
+}
+
+.skills-list {
+  margin: 0;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.45rem;
+}
+
+@media (max-width: 600px) {
+  .profile-dl {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .profile-dl dd + dt {
+    margin-top: 0.5rem;
+  }
+}
