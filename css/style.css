@@ -165,12 +165,14 @@ svg {
 /* --------------------------------------------------------------------------
    4. Header & Six-Link Navigation (Figma 1:1)
    -------------------------------------------------------------------------- */
+/* No backdrop-filter: at 92% opacity the blur was invisible, and
+   repainting a blurred backdrop over scrolling animated layers / the
+   game iframe caused header flicker. */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
   background-color: rgb(0 0 0 / 0.92);
-  backdrop-filter: blur(8px);
   transition: background-color var(--duration) ease;
 }
 
@@ -639,9 +641,11 @@ main {
   transition: border-color var(--duration) ease, transform var(--duration) var(--ease-out), background-color var(--duration) ease, box-shadow var(--duration) ease;
 }
 
+/* No translateY lift on hover: while scrolling with the pointer at
+   rest, cards passing under the cursor kept lifting/settling and
+   flickered. Border + shadow feedback remains. */
 .card:hover {
   border-color: var(--color-primary);
-  transform: translateY(-2px);
   box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.35);
 }
 
@@ -677,8 +681,9 @@ figure img {
   transition: transform var(--duration-slow) var(--ease-out), filter var(--duration) ease;
 }
 
+/* No scale on hover (same scroll-under-cursor flicker as .card); the
+   brightness change alone still gives feedback. */
 .card:hover figure img {
-  transform: scale(1.02);
   filter: brightness(1.05);
 }
 
@@ -811,7 +816,6 @@ tbody th[scope="row"] {
 
 .aside-panel:hover {
   border-color: var(--color-primary);
-  transform: translateY(-2px);
 }
 
 .aside-panel h2 {
@@ -841,7 +845,6 @@ tbody th[scope="row"] {
 
 .reflection:hover {
   background-color: var(--color-surface-elevated);
-  transform: translateY(-2px);
 }
 
 .reflection h3 {
@@ -866,7 +869,6 @@ tbody th[scope="row"] {
 .needs-item:hover {
   border-color: var(--color-primary);
   background-color: var(--color-surface-elevated);
-  transform: translateY(-2px);
 }
 
 .aside-full {
