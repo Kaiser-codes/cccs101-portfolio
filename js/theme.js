@@ -1,41 +1,61 @@
+/* Theme persistence (no build tools, plain script).
+   The checkbox toggle in section 19 of css/style.css already switches the
+   theme per page; this script saves the choice in localStorage and
+   re-applies it on every page load, so light/dark survives navigating
+   between sections. Without JavaScript the CSS-only toggle still works,
+   it just resets on each new page. */
 (function () {
   var storageKey = "kaiser-portfolio-theme";
   var root = document.documentElement;
-  var saved = null;
 
-  try {
-    saved = localStorage.getItem(storageKey);
-  } catch (e) {
-    saved = null;
+  function savedTheme() {
+    try {
+      return localStorage.getItem(storageKey);
+    } catch (e) {
+      return null;
+    }
   }
 
-  if (saved === "light") {
+  function saveTheme(value) {
+    try {
+      localStorage.setItem(storageKey, value);
+    } catch (e) {
+      /* Storage unavailable (private mode, file://): toggle still works. */
+    }
+  }
+
+  /* Apply the saved theme immediately (this runs before DOMContentLoaded),
+     so html[data-theme="light"] in the stylesheet paints the correct
+     colours on the first frame instead of flashing dark first. */
+  if (savedTheme() === "light") {
     root.setAttribute("data-theme", "light");
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    var btn = document.getElementById("theme-toggle");
-    if (!btn) return;
-
-    function syncButton() {
-      var isLight = root.getAttribute("data-theme") === "light";
-      btn.setAttribute("aria-pressed", isLight ? "true" : "false");
-      btn.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
-      btn.querySelector(".theme-toggle-text").textContent = isLight ? "Dark" : "Light";
+    var toggle = document.getElementById("theme-toggle");
+    if (!toggle || toggle.type !== "checkbox") {
+      return;
     }
 
-    syncButton();
-
-    btn.addEventListener("click", function () {
+    function syncToggle() {
       var isLight = root.getAttribute("data-theme") === "light";
-      if (isLight) {
-        root.removeAttribute("data-theme");
-        try { localStorage.setItem(storageKey, "dark"); } catch (e) {}
-      } else {
+      /* Check the box so the CSS :has() pill text/state matches the
+         saved theme on this page. */
+      toggle.checked = isLight;
+      toggle.setAttribute("aria-label", isLight ? "Switch to dark mode" : "Switch to light mode");
+    }
+
+    syncToggle();
+
+    toggle.addEventListener("change", function () {
+      if (toggle.checked) {
         root.setAttribute("data-theme", "light");
-        try { localStorage.setItem(storageKey, "light"); } catch (e) {}
+        saveTheme("light");
+      } else {
+        root.removeAttribute("data-theme");
+        saveTheme("dark");
       }
-      syncButton();
+      syncToggle();
     });
   });
 })();

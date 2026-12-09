@@ -35,10 +35,18 @@
   --font-serif: "Inria Serif", Georgia, "Times New Roman", serif;
   --font-sans: "Poppins", "Segoe UI", system-ui, -apple-system, sans-serif;
   --font-code: "Cascadia Code", Consolas, "Courier New", monospace;
+
+  /* Motion (transitions & animations are pure CSS - no JavaScript) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 0.2s;
+  --duration: 0.35s;
+  --duration-slow: 0.6s;
 }
 
-/* Light mode token overrides */
-html[data-theme="light"] {
+/* Light mode token overrides (data-theme attribute, or the pure-CSS
+   checkbox toggle in section 19 - no JavaScript involved) */
+html[data-theme="light"],
+html:has(.theme-toggle-input:checked) {
   --color-background: #ffffff;
   --color-surface: #f4f4f5;
   --color-surface-elevated: #e4e4e7;
@@ -48,6 +56,26 @@ html[data-theme="light"] {
   --color-pill-bg: #111111;
   --color-border: #d4d4d8;
   --color-rule: #27272a;
+}
+
+/* Cross-page fade (View Transitions API, pure CSS; browsers without it
+   simply navigate normally). Skipped for reduced-motion users. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.45s;
+  }
+
+  /* Navbar pill shared-element flight (section 20) */
+  ::view-transition-group(nav-active-pill),
+  ::view-transition-old(nav-active-pill),
+  ::view-transition-new(nav-active-pill) {
+    animation-duration: 0.45s;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -73,7 +101,7 @@ body {
   color: var(--color-text-soft);
   background-color: var(--color-background);
   overflow-x: hidden;
-  transition: background-color 0.25s ease, color 0.25s ease;
+  transition: background-color var(--duration) ease, color var(--duration) ease;
 }
 
 h1,
@@ -93,6 +121,7 @@ a {
   color: var(--color-text);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.25em;
+  transition: color var(--duration-fast) ease;
 }
 
 a:hover {
@@ -142,18 +171,21 @@ svg {
   z-index: 50;
   background-color: rgb(0 0 0 / 0.92);
   backdrop-filter: blur(8px);
-  transition: background-color 0.25s ease;
+  transition: background-color var(--duration) ease;
 }
 
-html[data-theme="light"] .site-header {
+html[data-theme="light"] .site-header,
+html:has(.theme-toggle-input:checked) .site-header {
   background-color: rgb(255 255 255 / 0.92);
 }
 
-html[data-theme="light"] .social-icon-link img {
+html[data-theme="light"] .social-icon-link img,
+html:has(.theme-toggle-input:checked) .social-icon-link img {
   filter: invert(1);
 }
 
-html[data-theme="light"] nav a.active {
+html[data-theme="light"] nav a.active,
+html:has(.theme-toggle-input:checked) nav a.active {
   color: #ffffff;
 }
 
@@ -183,11 +215,12 @@ html[data-theme="light"] nav a.active {
   border-radius: var(--radius-pill);
   cursor: pointer;
   flex-shrink: 0;
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  transition: background-color var(--duration) ease, color var(--duration) ease, border-color var(--duration) ease, transform var(--duration-fast) ease;
 }
 
 .theme-toggle:hover {
   border-color: var(--color-primary);
+  transform: translateY(-1px);
 }
 
 .theme-toggle-dot {
@@ -195,6 +228,7 @@ html[data-theme="light"] nav a.active {
   height: 0.55rem;
   border-radius: 50%;
   background-color: var(--color-primary);
+  transition: transform var(--duration) var(--ease-out), background-color var(--duration) ease;
 }
 
 nav ul {
@@ -210,6 +244,8 @@ nav ul {
 
 nav a {
   display: inline-block;
+  position: relative;
+  isolation: isolate;
   padding: 0.3rem 1.05rem;
   font-size: 0.9rem;
   font-weight: 400;
@@ -218,15 +254,17 @@ nav a {
   text-decoration: none;
   color: var(--color-text);
   border-radius: var(--radius-pill);
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: background-color var(--duration) var(--ease-out), color var(--duration) ease, transform var(--duration-fast) var(--ease-out);
 }
 
 nav a:hover {
   color: var(--color-muted);
+  transform: translateY(-1px);
 }
 
 nav a.active {
-  background-color: var(--color-pill-bg);
+  /* Pill background is painted by .nav-glide (section 20) so it can
+     glide between links during the cross-page transition. */
   color: var(--color-background);
   font-weight: 600;
 }
@@ -328,13 +366,14 @@ main {
   background-color: var(--color-surface-elevated);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-pill);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color var(--duration) ease, background-color var(--duration) ease, color var(--duration) ease, transform var(--duration-fast) var(--ease-out);
 }
 
 .jump-link:hover {
   color: var(--color-text);
   border-color: var(--color-primary);
   background-color: var(--color-surface);
+  transform: translateY(-1px);
 }
 
 /* --------------------------------------------------------------------------
@@ -416,11 +455,11 @@ main {
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  transition: transform 0.2s ease, opacity 0.2s ease;
+  transition: transform var(--duration) var(--ease-out), opacity var(--duration) ease;
 }
 
 .social-icon-link:hover {
-  transform: translateY(-2px);
+  transform: translateY(-2px) scale(1.08);
   opacity: 0.82;
 }
 
@@ -597,12 +636,13 @@ main {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: border-color var(--duration) ease, transform var(--duration) var(--ease-out), background-color var(--duration) ease, box-shadow var(--duration) ease;
 }
 
 .card:hover {
   border-color: var(--color-primary);
   transform: translateY(-2px);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.35);
 }
 
 .card h3 {
@@ -627,12 +667,19 @@ figure {
   background-color: var(--color-background);
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
+  overflow: hidden;
 }
 
 figure img {
   width: 100%;
   height: auto;
   border-radius: 0.4rem;
+  transition: transform var(--duration-slow) var(--ease-out), filter var(--duration) ease;
+}
+
+.card:hover figure img {
+  transform: scale(1.02);
+  filter: brightness(1.05);
 }
 
 figcaption {
@@ -730,6 +777,14 @@ thead th {
   letter-spacing: 0.06em;
 }
 
+tbody tr {
+  transition: background-color var(--duration) ease;
+}
+
+tbody tr:hover {
+  background-color: var(--color-surface-elevated);
+}
+
 tbody th[scope="row"] {
   color: var(--color-text);
   font-weight: 600;
@@ -751,6 +806,12 @@ tbody th[scope="row"] {
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-primary);
   border-radius: var(--radius);
+  transition: border-color var(--duration) ease, transform var(--duration) var(--ease-out), background-color var(--duration) ease;
+}
+
+.aside-panel:hover {
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
 }
 
 .aside-panel h2 {
@@ -775,6 +836,12 @@ tbody th[scope="row"] {
   border: 1px solid var(--color-border);
   border-left: 4px solid var(--color-primary);
   border-radius: var(--radius);
+  transition: background-color var(--duration) ease, transform var(--duration) var(--ease-out);
+}
+
+.reflection:hover {
+  background-color: var(--color-surface-elevated);
+  transform: translateY(-2px);
 }
 
 .reflection h3 {
@@ -793,6 +860,13 @@ tbody th[scope="row"] {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 0.75rem;
+  transition: border-color var(--duration) ease, transform var(--duration) var(--ease-out), background-color var(--duration) ease;
+}
+
+.needs-item:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-surface-elevated);
+  transform: translateY(-2px);
 }
 
 .aside-full {
@@ -839,11 +913,13 @@ tbody th[scope="row"] {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 0.5rem;
+  transition: border-color var(--duration) ease, background-color var(--duration) ease, box-shadow var(--duration) ease;
 }
 
 .form-field input:focus,
 .form-field textarea:focus {
   border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgb(202 0 0 / 0.25);
 }
 
 .btn {
@@ -861,13 +937,17 @@ tbody th[scope="row"] {
   border: 1px solid var(--color-primary);
   border-radius: var(--radius-pill);
   cursor: pointer;
-  transition: opacity 0.2s ease, transform 0.2s ease;
+  transition: opacity var(--duration) ease, transform var(--duration) var(--ease-out), background-color var(--duration) ease;
 }
 
 .btn:hover {
   color: var(--color-primary-contrast);
   opacity: 0.9;
   transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
 }
 
 /* --------------------------------------------------------------------------
@@ -999,6 +1079,7 @@ tbody th[scope="row"] {
   *::after {
     transition: none !important;
     transform: none !important;
+    translate: none !important;
     animation: none !important;
   }
 }
@@ -1372,5 +1453,289 @@ tbody th[scope="row"] {
 
   .profile-dl dd + dt {
     margin-top: 0.5rem;
+  }
+}
+
+/* ==========================================================================
+   18. SMOOTH TRANSITIONS (pure CSS - no JavaScript)
+   Landing hero pop, between-section scroll animations, :target highlight,
+   and emblem hover zoom. All animation is skipped under
+   prefers-reduced-motion (sections 1 & 14).
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Page entrance: fade + rise on load, header drops in */
+  main {
+    animation: page-in var(--duration-slow) var(--ease-out) both;
+  }
+
+  .site-header {
+    animation: header-in var(--duration) var(--ease-out) both;
+  }
+
+  @keyframes header-in {
+    from {
+      translate: 0 -100%;
+    }
+
+    to {
+      translate: 0 0;
+    }
+  }
+
+  /* Landing hero pops out: overshoot scale + de-blur, staggered per child */
+  .hero-stage > * {
+    animation: hero-pop var(--duration-slow) cubic-bezier(0.34, 1.4, 0.64, 1) both;
+  }
+
+  @keyframes hero-pop {
+    0% {
+      opacity: 0;
+      scale: 0.92;
+      translate: 0 0.75rem;
+      filter: blur(6px);
+    }
+
+    60% {
+      opacity: 1;
+      scale: 1.02;
+    }
+
+    100% {
+      opacity: 1;
+      scale: 1;
+      translate: 0 0;
+      filter: blur(0);
+    }
+  }
+
+  .hero-stage > *:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+
+  .hero-stage > *:nth-child(3) {
+    animation-delay: 0.24s;
+  }
+
+  .hero-stage > *:nth-child(4) {
+    animation-delay: 0.36s;
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      translate: 0 0.75rem;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  /* Anchor highlight: fade an outline in/out on the jumped-to target */
+  :target {
+    animation: target-highlight 1.4s ease-out;
+  }
+
+  @keyframes target-highlight {
+    from {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 0.25rem;
+    }
+
+    to {
+      outline: 2px solid transparent;
+      outline-offset: 0.25rem;
+    }
+  }
+}
+
+/* Between-section scroll animations (progressive enhancement: browsers
+   without animation-timeline simply show everything immediately). Uses the
+   `translate`/`scale` properties instead of `transform` so hover lift
+   still works. Sections rise as a whole; cards and headings inside them
+   reveal on their own entry, so scrolling feels like moving between
+   scenes rather than one flat page. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .page-section,
+    .affiliations-section,
+    .about-details-section {
+      animation: section-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 25%;
+    }
+
+    .card,
+    .reflection,
+    .needs-item,
+    .aside-panel,
+    .affiliation-block,
+    .table-scroll,
+    .rule-heading:not(.rule-heading-serif),
+    .section-heading,
+    .page-intro,
+    .content-with-aside,
+    .about-split {
+      animation: reveal-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+
+    /* Rule lines beside section headings grow outward from the text */
+    .rule-heading:not(.rule-heading-serif)::before {
+      animation: rule-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+      transform-origin: right;
+    }
+
+    .rule-heading:not(.rule-heading-serif)::after {
+      animation: rule-grow linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+      transform-origin: left;
+    }
+
+    @keyframes section-rise {
+      from {
+        opacity: 0;
+        translate: 0 2.5rem;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    @keyframes reveal-up {
+      from {
+        opacity: 0;
+        translate: 0 1.5rem;
+      }
+
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
+
+    @keyframes rule-grow {
+      from {
+        scale: 0 1;
+      }
+
+      to {
+        scale: 1 1;
+      }
+    }
+  }
+}
+
+/* Affiliation emblem zoom on hover, footer link easing */
+.affiliation-emblem img {
+  transition: transform var(--duration-slow) var(--ease-out);
+}
+
+.affiliation-block:hover .affiliation-emblem img {
+  transform: scale(1.03);
+}
+
+.footer-links a {
+  transition: color var(--duration-fast) ease;
+}
+
+/* ==========================================================================
+   19. PURE-CSS THEME TOGGLE (checkbox hack - no JavaScript)
+   Replaces the old js/theme.js behaviour: checked = light mode.
+   `html:has(...)` above re-applies the light tokens, and the pill text
+   swaps Light/Dark here. Trade-off vs JS: the choice does not persist
+   across page loads (that needs localStorage, i.e. JavaScript).
+   ========================================================================== */
+/* Visually hidden but still focusable/clickable via its label */
+.theme-toggle-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.theme-toggle {
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Keyboard focus ring lands on the visible pill */
+.theme-toggle-input:focus-visible + .theme-toggle {
+  outline: 3px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+/* Pill text: "Light" in dark mode, "Dark" in light mode (as the old
+   script did) */
+.theme-toggle-text-dark {
+  display: none;
+}
+
+html:has(.theme-toggle-input:checked) .theme-toggle-text-light {
+  display: none;
+}
+
+html:has(.theme-toggle-input:checked) .theme-toggle-text-dark {
+  display: inline;
+}
+
+/* ==========================================================================
+   20. NAVBAR GLIDE PILL (pure CSS - no JavaScript)
+   Each header nav link carries a .nav-glide span. On the current page the
+   active link's pill is visible and named for a shared-element view
+   transition, so clicking another section flies the pill across the
+   navbar to the new link. Browsers without cross-document view
+   transitions get the pill-in pop instead. Hovering a non-active link
+   previews a faint pill.
+   ========================================================================== */
+.nav-glide {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-pill-bg);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity var(--duration) ease, transform var(--duration) var(--ease-out), background-color var(--duration) ease;
+  pointer-events: none;
+}
+
+nav a.active .nav-glide {
+  opacity: 1;
+  transform: scale(1);
+  view-transition-name: nav-active-pill;
+}
+
+nav a:not(.active):hover .nav-glide {
+  opacity: 0.25;
+  transform: scale(1);
+  background-color: var(--color-surface-elevated);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  nav a.active .nav-glide {
+    animation: nav-pill-in 0.45s var(--ease-out) both;
+  }
+
+  @keyframes nav-pill-in {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
   }
 }
