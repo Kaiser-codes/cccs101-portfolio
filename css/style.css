@@ -630,7 +630,7 @@ main {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  transition: border-color var(--duration) ease, transform var(--duration) var(--ease-out), background-color var(--duration) ease, box-shadow var(--duration) ease;
+  transition: border-color var(--duration-fast) ease, transform var(--duration) var(--ease-out), background-color var(--duration) ease, box-shadow var(--duration-fast) ease;
 }
 
 /* No translateY lift on hover: while scrolling with the pointer at
@@ -638,7 +638,7 @@ main {
    flickered. Border + shadow feedback remains. */
 .card:hover {
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55), 0 0.75rem 2rem rgb(0 0 0 / 0.35);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.35);
 }
 
 .card h3 {
@@ -670,13 +670,7 @@ figure img {
   width: 100%;
   height: auto;
   border-radius: 0.4rem;
-  transition: transform var(--duration-slow) var(--ease-out), filter var(--duration) ease;
-}
-
-/* No scale on hover (same scroll-under-cursor flicker as .card); the
-   brightness change alone still gives feedback. */
-.card:hover figure img {
-  filter: brightness(1.05);
+  transition: transform var(--duration-slow) var(--ease-out);
 }
 
 figcaption {
@@ -1780,7 +1774,8 @@ html:has(.game-max-input:checked) .game-embed-wrap {
   border: 1px solid var(--color-border);
   border-top: 3px solid var(--color-primary);
   border-radius: var(--radius);
-  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.35);
+  /* Spread shadow doubles as the dimmed backdrop (no overlay element) */
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55), 0 0.75rem 2rem rgb(0 0 0 / 0.35);
 }
 
 html:has(.game-max-input:checked) .game-close-btn {
