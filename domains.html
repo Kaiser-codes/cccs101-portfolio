@@ -40,7 +40,7 @@
     <div class="page-intro">
       <h1 class="page-title">Computing Across Domains</h1>
       <p class="page-lead">
-        How computing serves fields outside software engineering, an assessment of an emerging technology, and a documented local technology need.
+        Two fields where computing quietly does a lot of work, one new technology worth understanding properly, and one problem from my own province that I think a small website could actually help with.
       </p>
       <nav class="section-jump-nav" aria-label="Domain sections">
         <a class="jump-link" href="#applied-fields">Applied Fields</a>
@@ -57,10 +57,10 @@
               <h3>Healthcare</h3>
               <p class="artifact-meta">Electronic Health Records &middot; Clinical Decision Support</p>
               <p>
-                <strong>What computing does:</strong> Hospitals and rural health units use electronic health record (EHR) databases and barcode medication verification to store patient histories, flag drug allergies, and coordinate lab results across departments.
+                <strong>What computing does:</strong> Most hospitals — even small rural health units — now keep patient records in electronic health record (EHR) systems instead of paper charts. Scanning a barcode on a medicine before handing it out catches wrong-drug mistakes, allergies show up as flags on the patient's record, and lab results go straight to the department that needs them instead of traveling on paper.
               </p>
               <p>
-                <strong>Why it matters here:</strong> In Camarines Sur, patients often travel from nearby municipalities to regional clinics; digital records prevent lost paper charts and reduce duplicate diagnostic tests.
+                <strong>Why it matters here:</strong> Here in Camarines Sur, a lot of patients travel in from nearby towns to reach a regional clinic. When their records are digital, the clinic isn't wasting time hunting for a lost chart — and patients don't end up repeating tests they already took somewhere else.
               </p>
             </article>
 
@@ -68,10 +68,10 @@
               <h3>Disaster Risk Reduction &amp; Response</h3>
               <p class="artifact-meta">Telemetry Sensors &middot; GIS Hazard Mapping</p>
               <p>
-                <strong>What computing does:</strong> Automated rain gauges, river-level sensors, and geographic information systems (GIS) stream real-time weather data into models that forecast flooding and guide evacuation routing.
+                <strong>What computing does:</strong> Automated rain gauges and river-level sensors feed weather data into models that estimate flood risk. GIS tools map which areas are in danger, and those estimates are what guide evacuation routes.
               </p>
               <p>
-                <strong>Why it matters here:</strong> The Bicol region faces frequent typhoons and low-lying river basin flooding, so timely sensor-driven alerts give barangay responders hours of extra preparation time.
+                <strong>Why it matters here:</strong> Bicol gets hit by typhoons and river flooding a lot. When alerts come from actual sensor readings instead of guesses, barangay responders get hours of extra time to prepare — and that head start matters.
               </p>
             </article>
           </div>
@@ -80,7 +80,7 @@
         <section id="emerging-tech" aria-labelledby="emerging-heading">
           <h2 id="emerging-heading" class="section-heading">Emerging Technology: Large Language Models</h2>
           <p>
-            Large language models (LLMs) are neural networks trained on vast collections of text to predict and generate human-like language. When given a prompt, an LLM analyzes patterns across billions of learned parameters to summarize documents, translate languages, or draft code. Because they do not reason or verify facts the way humans do, their outputs must always be checked against primary sources. Used thoughtfully, they act as fast research assistants and tutoring aids rather than replacements for human judgment.
+            Large language models (LLMs) are AI programs trained on huge amounts of text. Give one a prompt and it predicts a likely answer — summarizing a long document, translating a passage, drafting code. It doesn't actually check whether what it says is true, though. The answer usually sounds confident even when it's wrong, so anything important still needs checking against a real source. Used carefully, they're genuinely useful: a fast first draft, a tutor that explains things at 2 a.m., a shortcut for boring paperwork — as long as a person stays in charge of the final call.
           </p>
 
           <div class="table-scroll" tabindex="0" role="region" aria-labelledby="llm-table-caption">
@@ -96,18 +96,18 @@
               <tbody>
                 <tr>
                   <th scope="row">Learning &amp; Tutoring</th>
-                  <td>Explains unfamiliar programming errors and concepts on demand in plain language.</td>
-                  <td>Students may copy generated solutions without understanding the underlying logic.</td>
+                  <td>Explains a programming error or a hard concept in plain words, whenever you ask.</td>
+                  <td>It's tempting to copy the answer and move on without actually understanding it.</td>
                 </tr>
                 <tr>
                   <th scope="row">Information Accuracy</th>
-                  <td>Summarizes long technical manuals and policies in seconds.</td>
-                  <td>Can fabricate plausible-sounding citations or outdated facts (hallucinations).</td>
+                  <td>Can boil a long manual or policy down to the parts you need, in seconds.</td>
+                  <td>It also invents citations and facts that sound real but aren't (hallucinations).</td>
                 </tr>
                 <tr>
                   <th scope="row">Privacy &amp; Data</th>
-                  <td>Streamlines drafting routine templates and public advisories.</td>
-                  <td>Pasting sensitive personal or institutional data into cloud prompts risks exposure.</td>
+                  <td>Helps draft routine letters, templates, and public advisories much faster.</td>
+                  <td>Pasting private or work-related data into a cloud prompt can expose it.</td>
                 </tr>
               </tbody>
             </table>
@@ -119,19 +119,19 @@
           <div class="needs-grid">
             <article class="needs-item">
               <h3>The Need</h3>
-              <p>During heavy monsoon rains and typhoons, residents in flood-prone barangays in Bato often rely on scattered social media posts for road passability and evacuation center capacity updates.</p>
+              <p>When monsoon rains or a typhoon hit, people in flood-prone barangays in Bato mostly find out which roads are passable and which evacuation centers still have space from scattered social media posts. Some of those posts are already outdated by the time you read them.</p>
             </article>
             <article class="needs-item">
               <h3>Who Is Affected</h3>
-              <p>Commuters, students, senior citizens, and local emergency volunteers who need verified, low-bandwidth advisories when mobile data connections weaken.</p>
+              <p>Commuters, students, senior citizens, and barangay volunteers. The people who most need reliable updates are often the ones whose mobile data is weakest during a storm.</p>
             </article>
             <article class="needs-item">
               <h3>A Computing Solution</h3>
-              <p>A lightweight, mobile-first web portal backed by a simple status table updated by designated barangay coordinators, paired with SMS fallback alerts for offline phones.</p>
+              <p>A simple website that works well on phones: barangay coordinators update one status table — which roads are passable, which centers are open and how full — and the same alerts also go out by SMS for phones that can't load the page.</p>
             </article>
             <article class="needs-item">
               <h3>A Risk to Manage</h3>
-              <p>Unverified rumors or stale status entries could mislead residents; role-based coordinator logins and visible timestamps on every advisory are essential.</p>
+              <p>A wrong or outdated post could send people the wrong way. That's why only designated coordinators should be able to post (role-based logins), and every advisory should show a timestamp so people can tell how fresh it is.</p>
             </article>
           </div>
         </section>
