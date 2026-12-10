@@ -54,7 +54,8 @@ html:has(.theme-toggle-input:checked) {
   --color-text-soft: #1f1f23;
   --color-muted: #52525b;
   --color-pill-bg: #111111;
-  --color-border: #d4d4d8;
+  /* Darker than #d4d4d8 so hairlines (borders/rules) stay visible on white */
+  --color-border: #a1a1aa;
   --color-rule: #27272a;
 }
 
@@ -1025,6 +1026,12 @@ tbody th[scope="row"] {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
+}
+
+/* Light mode: footer rule thicker so the break stays clearly visible */
+html[data-theme="light"] .footer-inner,
+html:has(.theme-toggle-input:checked) .footer-inner {
+  border-top-width: 2px;
 }
 
 /* --------------------------------------------------------------------------
