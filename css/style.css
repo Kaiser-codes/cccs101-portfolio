@@ -638,7 +638,8 @@ main {
    flickered. Border + shadow feedback remains. */
 .card:hover {
   border-color: var(--color-primary);
-  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.35);
+  /* Spotlight: spread shadow dims everything except the hovered card */
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55), 0 0.75rem 2rem rgb(0 0 0 / 0.35);
 }
 
 .card h3 {
