@@ -1988,3 +1988,43 @@ html:has(.game-max-input:checked) .card:has(.game-max-input):hover {
     padding-top: 0.75rem;
   }
 }
+
+/* ==========================================================================
+   23. CONTACT SOCIAL LINKS (logo + name, no list)
+   Contact-page "Elsewhere" panel: each profile is its logo followed by
+   the platform name. Logos use the same invert treatment as
+   .social-icon-link so they stay visible in both themes; alt="" keeps
+   the link text as the accessible name.
+   ========================================================================== */
+.contact-social-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.contact-social-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color var(--duration-fast) ease;
+}
+
+.contact-social-links a:hover {
+  color: var(--color-primary);
+}
+
+.contact-social-links img {
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: contain;
+  filter: invert(1);
+}
+
+html[data-theme="light"] .contact-social-links img,
+html:has(.theme-toggle-input:checked) .contact-social-links img {
+  filter: invert(1);
+}
