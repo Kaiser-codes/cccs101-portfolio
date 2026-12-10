@@ -630,7 +630,9 @@ main {
   background-color: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  transition: border-color var(--duration-fast) ease, transform var(--duration) var(--ease-out), background-color var(--duration) ease, box-shadow var(--duration-fast) ease;
+  /* No transition on border/shadow: spotlight switches instantly with
+     the cursor, so the previous card never stays highlighted. */
+  transition: background-color var(--duration) ease;
 }
 
 /* No translateY lift on hover: while scrolling with the pointer at
@@ -640,6 +642,19 @@ main {
   border-color: var(--color-primary);
   /* Spotlight: spread shadow dims everything except the hovered card */
   box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.55), 0 0.75rem 2rem rgb(0 0 0 / 0.35);
+}
+
+/* Only the card itself spotlights: controls inside it add no second
+   highlight while the card is hovered. */
+.card:hover .btn:hover,
+.card:hover .jump-link:hover {
+  opacity: 1;
+  transform: none;
+}
+
+.card:hover .jump-link:hover {
+  border-color: var(--color-border);
+  background-color: var(--color-surface-elevated);
 }
 
 .card h3 {
